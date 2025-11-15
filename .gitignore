@@ -1,0 +1,36 @@
+# VB6 - Ignore compiled output
+*.exe
+*.dll
+*.ocx
+*.pdb
+*.exp
+*.lib
+*.obj
+*.scc
+
+# Build folders
+Debug/
+Release/
+bin/
+obj/
+
+# Visual Basic 6 temp files
+*.log
+*.bak
+*.tmp
+*.suo
+*.user
+
+# Crystal Reports runtime - NEVER commit these
+crystl32.ocx
+CRAXDDRT.dll
+CRAXDDT.dll
+crviewer.dll
+*.dep
+
+# But KEEP your reports!
+!*.rpt
+
+# Optional: Ignore large installers
+setup/*.exe
+setup/*.msi
