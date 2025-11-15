@@ -1,0 +1,9 @@
+; Created by WinSwim 3.0.9 on Tuesday, July 22, 2003
+"TBL=TimeClass","DDL=TimeClass","ClassKey","ClassName","Fastest"
+1,"AAAA",2
+2,"AAA",3
+3,"AA",4
+4,"A",5
+5,"BB",6
+6,"B",7
+7,"Top 16",1

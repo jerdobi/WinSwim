@@ -1,0 +1,9 @@
+; Created by WinSwim 3.0.9 on Tuesday, July 22, 2003
+"TBL=Registration","DDL=Registration","Type","RegDesc"
+0,"None"
+1,"USS - USA Swimming"
+2,"NZSF - New Zealand Swim Federation"
+3,"RSA - Republic of South Africa"
+4,"AUST - Australian Swimming"
+5,"UK - United Kingdom ASA"
+6,"NEWUSA - New USA Swimming"

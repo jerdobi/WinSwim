@@ -1,0 +1,13 @@
+
+WinSwim Team & Meet Software 
+Recreation League Version 3.0.0
+================================
+
+This installation includes a version of WinSwim specifically tailored for
+recreation swim teams.  
+
+It requires support files for Access 2000, Microsoft Visual Basic 6.0 and 
+Crystal Reports 6.0.  These are included within this installation file.
+
+This software is compatible with Microsoft 95/98/NT4/2000/XP with the MS
+Internet Explorer 5.5 or greater.

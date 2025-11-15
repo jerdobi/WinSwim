@@ -1,0 +1,6 @@
+Did you know that WinSwim will associate points for 1st, 2nd to nth place finishes by meet?
+You can merge swim teams from other teams that use WinSwim in order to seed the heats.
+The "winswim.ddl" file contains the information necessary to create the MS-Access tables and text files used to initial load data for new databases.
+The "Multiple Lines" option allows you to have rows span multiple rows.
+You can copy all the email addresses to the clipboard by doing a copy email from the members tree view
+

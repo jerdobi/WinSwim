@@ -1,0 +1,296 @@
+﻿<Winswim>
+  <Defaults>
+    <Caption>WinSwim - Equipe da nadada &amp; Gerente da competição </Caption>
+  </Defaults>
+  <Reports>
+    <Listas>
+      <addlabe2>
+        <title>Avery 5160 Etiqueta do pai</title>
+        <process>0</process>
+      </addlabe2>
+      <addlabel>
+        <title>Avery 5160 Etiqueta do Swimmer</title>
+        <process>0</process>
+      </addlabel>
+      <besttime>
+        <title>Relatório superior dos tempos dos atletas</title>
+        <process>5</process>
+      </besttime>
+      <meetlist>
+        <title>Roster da competição</title>
+        <process>0</process>
+      </meetlist>
+      <membyage>
+        <title>Roster da sociedade por Idade</title>
+        <process>0</process>
+      </membyage>
+      <memlist>
+        <title>Roster da sociedade</title>
+        <process>0</process>
+      </memlist>
+      <teamlist>
+        <title>Roster da equipe</title>
+        <process>0</process>
+      </teamlist>
+      <Tshirt>
+        <title>Roster da T-Shirt</title>
+        <process>0</process>
+      </Tshirt>
+      <DQCode>
+        <title>Roster DQ Codes</title>
+        <process>0</process>
+      </DQCode>
+    </Listas>
+    <Antes_da_Competição>
+      <meetstatus>
+        <title>Concorrência tempo de eventos</title>
+        <process>2</process>
+      </meetstatus>
+      <scoresheet>
+        <title>Folha manual da contagem</title>
+        <process>2</process>
+      </scoresheet>
+      <laneassign>
+        <title>Atribuições da pista do temporizador</title>
+        <process>7</process>
+      </laneassign>
+      <finishjudge>
+        <title>Atribuição do juiz do revestimento</title>
+        <process>2</process>
+      </finishjudge>
+      <eventlist>
+        <title>Lista dos eventos</title>
+        <process>1</process>
+      </eventlist>
+      <events>
+        <title>Concorrência evento Sheet</title>
+        <process>1</process>
+      </events>
+      <heatshet1>
+        <title>Concorrência calor Sheet (por Agegroup)</title>
+        <process>2</process>
+	<mergerelays>true</mergerelays>
+      </heatshet1>
+      <heatshet2>
+        <title>Concorrência calor Sheet (por Team, Event)</title>
+        <process>2</process>
+      </heatshet2>
+      <heatshet2a>
+        <title>Concorrência calor Sheet (por Event ~ Short)</title>
+        <process>2</process>
+	<mergerelays>true</mergerelays>
+      </heatshet2a>
+      <heatshet2b>
+        <title>Concorrência calor Sheet (por Event, Heat &amp; Lane)</title>
+        <process>2</process>
+	<mergerelays>true</mergerelays>
+      </heatshet2b>
+      <heatshet3>
+        <title>Concorrência calor Sheet (por Event ~ per Page)</title>
+        <process>2</process>
+	<mergerelays>true</mergerelays>
+      </heatshet3>
+      <heatshet4>
+        <title>Concorrência calor Sheet (por Name, Event)</title>
+        <process>2</process>
+	<mergerelays>true</mergerelays>
+      </heatshet4>
+      <heatshet5>
+        <title>Concorrência calor Sheet (por Event) </title>
+        <process>2</process>
+	<mergerelays>true</mergerelays>
+      </heatshet5>
+    </Antes_da_Competição>
+    <Após_a_Competição>
+      <dqreport>
+        <title>DQ Relatório</title>
+        <process>3</process>
+      </dqreport>
+      <rptcard>
+        <title>Cartão do relatório da competição</title>
+        <process>3</process>
+      </rptcard>
+      <results>
+        <title>A competição resulta relatório</title>
+        <process>3</process>
+      </results>
+      <coaches>
+        <title>Análise da competição dos ônibus</title>
+        <process>3</process>
+      </coaches>
+      <coaches2>
+        <title>Análise da competição dos ônibus (por Evento) </title>
+        <process>3</process>
+      </coaches2>
+      <heatshet>
+        <title>Análise da competição (por Evento, calor, Tempo, pista)</title>
+        <process>3</process>
+      </heatshet>
+      <points>
+        <title>A competição aponta o relatório</title>
+        <process>3</process>
+      </points>
+      <highpoint>
+        <title>Gráfico de pontos elevados da competição</title>
+        <process>3</process>
+      </highpoint>
+      <scoresheet>
+        <title>Folha da contagem da competição</title>
+        <process>3</process>
+      </scoresheet>
+      <scoresheet2>
+        <title>Folha II da contagem da competição</title>
+        <process>3</process>
+      </scoresheet2>
+      <AgeGroupAward>
+        <title>Todas as equipes grupo etário pontos Award</title>
+        <process>4</process>
+      </AgeGroupAward>
+    </Após_a_Competição>
+    <Análise>
+      <coaches>
+        <title>Análise da competição dos ônibus ~ Tudo</title>
+        <process>4</process>
+      </coaches>
+      <coaches2>
+        <title>Análise da competição dos ônibus (por Evento)~ Tudo</title>
+        <process>4</process>
+      </coaches2>
+      <coaches3>
+        <title>Treina toda a análise das reuniões (por Evento)  ~ Tudo ~ 2-up</title>
+        <process>4</process>
+      </coaches3>
+      <rptcard>
+        <title>Cartão do relatório da competição</title>
+        <process>4</process>
+      </rptcard>
+      <division>
+        <title>1st, 2nd or 3rd Colocar estações de acabamento</title>
+        <process>4</process>
+      </division>
+      <highpoint>
+        <title>Relatório dos pontos elevados</title>
+        <process>4</process>
+      </highpoint>
+    </Análise>
+  </Reports>
+  <Labels>
+    <Cartões_d_plataforma>
+      <RelaySlip>
+        <title>Cartão da plataforma do relé</title>
+        <process>2</process>
+      </RelaySlip>
+      <ribbon5160blank>
+        <title>Avery 5160 Etiqueta da plataforma</title>
+        <process>2</process>
+      </ribbon5160blank>
+      <ribbon51603>
+        <title>Avery 5160 Cartão da plataforma</title>
+        <process>2</process>
+      </ribbon51603>
+      <slip5388>
+        <title>Avery 5388 Cartão da plataforma</title>
+        <process>2</process>
+      </slip5388>
+      <slip5389>
+        <title>Avery 5389 Cartão da plataforma</title>
+        <process>2</process>
+      </slip5389>
+      <slip8x11>
+        <title>Letra Cartão da plataforma</title>
+        <process>2</process>
+      </slip8x11>
+    </Cartões_d_plataforma>
+    <Fitas>
+      <ribbon5160>
+        <title>Avery 5160 Fita</title>
+        <process>2</process>
+      </ribbon5160>
+      <ribbon51602>
+        <title>Avery 5160 Espaço em branco Fita</title>
+        <process>2</process>
+      </ribbon51602>
+      <ribbon5160blank>
+        <title>Avery 5160 Espaço em branco Fita II</title>
+        <process>2</process>
+      </ribbon5160blank>
+      <ribbon5267>
+        <title>Avery 5267 Fita</title>
+        <process>2</process>
+      </ribbon5267>
+      <ribbon5160simple>
+        <title>Simple Avery 5160 Fita</title>
+        <process>2</process>
+      </ribbon5160simple>
+      <BestTime5160>
+        <title>Personal Best Label</title>
+        <process>5</process>
+      </BestTime5160>
+    </Fitas>
+  </Labels>
+  <Wizard>
+    <Lang>
+      <title>Este wizard fornece o esboço geral para criar uma reunião.</title>
+      <Frame1>
+        <command>&amp;Criar</command>
+        <text>Esta é a primeira etapa para criar seu nome da equipe. O nome da equipe é usado em muitos lugares, assim que você deve ser certo criar um nome que você possa manter. Pressionar a tecla criar abaixo para criar uma equipe. </text>
+        <title>Criar uma equipe</title>
+      </Frame1>
+      <Frame2>
+        <command>&amp;Editar</command>
+        <text>Criar uma entrada da competição para cada competição durante a estação. Certificar-se e selecionar o curso de jardas ou de medidores e ajustar o número de pistas do pool. Estes são necessitados mais tarde para a conversão semear e de tempo, se necessitados.</text>
+        <title>Criar uma competição</title>
+      </Frame2>
+      <Frame3>
+        <command>&amp;Editar</command>
+        <text>Agora, adicionar todos os swimmers da equipe ao roster depois que você criou o nome da equipe. Certifica-se você para ter pelo menos os swimmers nome, sexo, idade e agegroup especificados. a idade de /n/nThe é baseada nos swimmers envelhece em uma data particular vista na barra de status. Você pode mudar este usar-se da data "edita | opções - &gt; Calendário da conversão".</text>
+        <title>Adicionar membros da equipe</title>
+      </Frame3>
+      <Frame4>
+        <command>&amp;Seleto</command>
+        <text>Selecionar a competição que você está indo trabalhar sobre pela descrição de Competição. O nome da equipe e da competição deve ser mostrado na barra de status esquerda inferior no fundo da tela de WinSwim.</text>
+        <title>Selecionar uma competição </title>
+      </Frame4>
+      <Frame5>
+        <command>&amp;Criar</command>
+        <text>A lista dos eventos deve estar atual antes que você críe as entradas da competição. Você pode criar cada uma destas entradas manualmente ou importar eventos de uma competição prévia ou das limas de Hy-tek HYV. </text>
+        <title>Criar eventos</title>
+      </Frame5>
+      <Frame6>
+        <command>&amp;Criar</command>
+        <text>Criar entradas da competição combina bàsicamente o roster da sociedade com todos os eventos que qualificados o swimmer é elegível competir.</text>
+        <title>Criar entradas da competição</title>
+      </Frame6>
+      <Frame7>
+        <command>&amp;Exportação</command>
+        <text>Equipe do anfitrião: /nExport que os eventos da competição a um .HYV arquivam das "do &gt; ferramentas; &gt; dos dados da exportaçã... Menus dos eventos". Email esta lima à equipe da equipe. /n/nGuest do convidado: a equipe do convidado de /nThe criaria uma reunião nova. Usar então "editam o &gt; Menu dos eventos o" e a importação abotoam-se para importar a lima do anfitrião .HYV. Então a equipe do convidado criaria as entradas da competição da "do &gt; competição Criar entradas" menus e exportar as entradas da competição “do &gt; das ferramentas Exportar o &gt; dos dados... Reuniões" e email à equipe da equipe. /n/nHost do anfitrião: /nReceive as entradas da competição das equipes do convidado e importam o .SD3 das "do &gt; ferramentas; Dados da importação..." com a fusão a opção verificou na reunião ativa</text>
+        <title>Competição dupla (opcional)</title>
+      </Frame7>
+      <Frame8>
+        <command>&amp;Semente</command>
+        <text>Opcionalmente: Isto usará o momento da semente de fazer o calor e as atribuições da pista para os cartões da plataforma. Se você saltar esta etapa as atribuições da pista e do calor serão em branco. </text>
+        <title>A semente aquece-se (opcional)</title>
+      </Frame8>
+      <Frame9>
+        <command>&amp;Cópia</command>
+        <text>Após semear você pode imprimir cartões da plataforma em um número de formatos diferentes e se você tiver um formato particular que seja diferente, é fácil criar novos usando os relatórios de cristal. o contato support@winswim.com e nós de /n/nPlease pode fazer cartões novos da plataforma para você fàcilmente em nenhuma carga adicional.</text>
+        <title>Cartões da plataforma da cópia</title>
+      </Frame9>
+      <Frame10>
+        <command>&amp;Entrar </command>
+        <text>Você está agora pronto para incorporar os tempos para eventos dos swimmers. Este diálogo permite que você incorpore as épocas múltiplas separadas por vírgulas e a aplicação calculará a média dos tempos junto. /n/nIt calculará também os pontos para a equipe baseada em uma atribuição do ponto pelo lugar e pelo curso. Você pode incorporar todas as vezes para todos os eventos e este diálogo pode automaticamente determinar o lugar pelo tempo.</text>
+        <title>Incorporar resultados</title>
+      </Frame10>
+      <Frame11>
+        <command>&amp;Cópia</command>
+        <text>Imprimir ou todas as etiquetas da fita ou dos resultados da competição da entrada você pode etiquetar stokes e imprime nas etiquetas para um curso particular. Estes podem estar em um número de formatos diferentes e se você tiver um formato particular que seja diferente, é fácil criar novos usando os relatórios 8.5 do cristal. o contato support@winswim.com e nós de /n/nPlease pode fazer etiquetas novas para você fàcilmente em nenhuma carga adicional. </text>
+        <title>Etiquetas da fita da cópia</title>
+      </Frame11>
+      <Frame12>
+        <command>&amp;Mudança</command>
+        <text>Depois que todas as vezes são incorporadas e as etiquetas da fita estão imprimidas. Você atualizará os tempos superiores que põem umas épocas mais baixas no tempo da semente. Se um swimmer conseguir uma estadia mais rápida, esta atualizará os mais melhores tempos de modo que estes tempos mais novos sejam usados determinando o Rank apropriado do swimmer e o momento seja imprimido nos cartões seguintes da plataforma das reuniões para semear. </text>
+        <title>Mudar épocas superiores</title>
+      </Frame12>
+    </Lang>
+  </Wizard>
+</Winswim>

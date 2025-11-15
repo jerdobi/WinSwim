@@ -1,0 +1,31 @@
+9/14/2016 9:58:58 AM, Function=Unspecified, Err=0, Desc=Field "PID" not found in "Points"
+
+Import aborted!
+9/14/2016 9:59:15 AM, Function=ExecuteADO(CREATE TABLE ImprovementScoring (PID int identity, Lanes smallint, [Session] varchar(1), EventType varchar(1), Points varchar(50), ExcludeLanes varchar(50), CONSTRAINT PIDPK PRIMARY KEY (PID))), Err=-2147217900, Desc=Table 'ImprovementScoring' already exists.
+9/14/2016 9:59:46 AM, Function=Unspecified, Err=0, Desc=Critical Error: Points table unavailable!
+9/14/2016 10:02:40 AM, Function=Unspecified, Err=0, Desc=The "E:\Winswim.500\defaults\ImprovementScoring.txt" file is missing
+
+This is designated with the "E:\Winswim.500\winswim.etf"
+used to populate the "ImprovementScoring" table.
+9/14/2016 10:10:14 AM, Function=Unspecified, Err=0, Desc=Critical Error: ImprovementPoints table unavailable!
+9/16/2016 1:59:36 PM, Function=ImprovementScoring, Err=91, Desc=Object variable or With block variable not set
+9/16/2016 2:01:45 PM, Function=ImprovementScoring, Err=91, Desc=Object variable or With block variable not set
+9/16/2016 2:54:29 PM, Function=ImprovementScoring, Err=13, Desc=Type mismatch
+9/16/2016 2:55:56 PM, Function=ImprovementScoring, Err=13, Desc=Type mismatch
+9/16/2016 2:57:38 PM, Function=ImprovementScoring, Err=13, Desc=Type mismatch
+9/16/2016 2:59:58 PM, Function=ReQueryResultsGrid, Err=91, Desc=Object variable or With block variable not set
+9/16/2016 3:03:19 PM, Function=ImprovementScoring, Err=91, Desc=Object variable or With block variable not set
+9/16/2016 3:12:00 PM, Function=ImprovementScoring, Err=9, Desc=Subscript out of range
+9/16/2016 3:12:28 PM, Function=ImprovementScoring, Err=9, Desc=Subscript out of range
+9/16/2016 3:12:31 PM, Function=ImprovementScoring, Err=9, Desc=Subscript out of range
+9/16/2016 3:12:37 PM, Function=ImprovementScoring, Err=9, Desc=Subscript out of range
+9/16/2016 3:14:38 PM, Function=ImprovementScoring, Err=9, Desc=Subscript out of range
+9/16/2016 3:16:41 PM, Function=ImprovementScoring, Err=9, Desc=Subscript out of range
+9/16/2016 3:19:45 PM, Function=ImprovementScoring, Err=9, Desc=Subscript out of range
+9/16/2016 3:22:43 PM, Function=ImprovementScoring, Err=9, Desc=Subscript out of range
+9/16/2016 3:37:09 PM, Function=BestTimesFind : MemberID = 38 AND EventType = 'R' AND Session = 'F' AND StrokeKey = 7 AND Distance = 200, Err=3265, Desc=Item cannot be found in the collection corresponding to the requested name or ordinal.
+9/16/2016 3:47:46 PM, Function=BestTimesFind : , Err=3265, Desc=Item cannot be found in the collection corresponding to the requested name or ordinal.
+9/16/2016 6:56:47 PM, Function=CreateBestTimesArray, Err=0, Desc=
+10/22/2016 12:55:08 PM, Function=CreateMeetDatabase(Meet034,...), Err=0, Desc=
+10/22/2016 12:57:10 PM, Function=AddMeetRecord(...), Err=9, Desc=Subscript out of range
+10/22/2016 12:57:18 PM, Function=frmMeet.Create, Err=91, Desc=Object variable or With block variable not set

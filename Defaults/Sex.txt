@@ -1,0 +1,5 @@
+; Created by WinSwim 3.3.0 on Wednesday, November 09, 2005
+"TBL=Sex","DDL=Sex","Sex","SexDesc","CTSKey"
+0,"BOYS",2
+1,"GIRLS",3
+2,"Combined",-1

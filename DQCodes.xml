@@ -1,0 +1,32 @@
+﻿<DQCodes>
+  <Stroke Name="FreeStyle" StrokeKey ="1">
+    
+  </Stroke>
+  <Stroke Name="BackStroke" StrokeKey ="2">
+
+  </Stroke>
+  <Stroke Name="BreastStroke" StrokeKey ="3">
+
+  </Stroke>
+  <Stroke Name="ButterFly" StrokeKey ="4">
+    <Code Value ="1A">Alternating Kick</Code>
+    <Code Value ="1B">Kick breaststroke type</Code>
+    <Code Value ="1C">Scissors Kick</Code>
+    <Code Value ="1E">Non-simultaneous arms</Code>
+    <Code Value ="1F">Arms underwater recovery</Code>
+    <Code Value ="1J">One hand touch</Code>
+    <Code Value ="1K">No touch</Code>
+    <Code Value ="1L">Non-simultaneous touch</Code>
+    <Code Value ="1M">Shoulders not at or past vertical towards breast off the wall</Code>
+    <Code Value ="1N">Head did not break the surface by 15 meters</Code>
+  </Stroke>
+  <Stroke Name="I.M." StrokeKey ="5">
+
+  </Stroke>
+  <Stroke Name="Free Relay" StrokeKey ="6">
+
+  </Stroke>
+  <Stroke Name="Medley Relay" StrokeKey ="7">
+
+  </Stroke>
+</DQCodes>

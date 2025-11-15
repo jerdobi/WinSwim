@@ -1,0 +1,415 @@
+<Winswim>
+  <Defaults>
+    <Provider>Microsoft.Jet.OLEDB.4.0,Microsoft.ACE.OLEDB.12.0</Provider>
+    <BackgroundPicture>a1munz2.bmp</BackgroundPicture>
+    <CrystalVersion>8.5.3.979</CrystalVersion>
+    <Version>5.2.8</Version>
+    <ReOrderSortOrder>[Session], EventType, StrokeKey, Sex</ReOrderSortOrder>
+    <InternetURL>http://www.winswimwiki.com</InternetURL>
+    <UpgradeURL>http://www.winswim.com/upgrade.asp</UpgradeURL>
+    <OrderURL>http://www.winswim.com/order.asp</OrderURL>
+    <Caption>WinSwim - Swim Team &amp; Meet Manager </Caption>
+    <PhoneMask>(###) ###-####</PhoneMask>
+    <EventTimeMask>mm-dd-yyyy HH:mm AM/PM</EventTimeMask>
+    <EventTimeIncr>300</EventTimeIncr>
+    <PSWD>sleeplessinseattle</PSWD>
+    <Menus>"+AgeGroup","-AltitudeAdjustment","-Conversion","Cntry","+Distance","-DQCode","Grade","LSC","Organization","-Points","-ImprovementScoring","Registration","+Sessions","Sex","State","+Strokes","Type","+TimeClass","+Times"</Menus>
+    <ResultFields>"Active","AgeGroup","Age","Distance","EventDesc","EventType","Exhibition","IDNumber","Lap","MeetDesc","MemberID","Sex","SeedTime","Session","StrokeKey","TeamCode","RelayTeam"</ResultFields>
+    <ResultDisplayFields>"Event","Heat","Lane","Name","TeamName","Place","Time","Points","Notes"</ResultDisplayFields>
+    <SlipsSortOrder>"Event","Heat","RelayTeam","Lane","Lap","Name"</SlipsSortOrder>
+  </Defaults>
+  <CreateTables>
+    <VerifyErrors>
+      <name>CREATE TABLE &amp;1 (VerifyKey int identity, MeetID int, MemberID int, IDNumber varchar(255), Event varchar(4), Heat smallint, Lane smallint, Lap smallint, Error varchar(255), CONSTRAINT VerifyKey_PK PRIMARY KEY (VerifyKey))</name>
+    </VerifyErrors>
+    <AgeGroup>
+      <load>AgeGroup.txt</load>
+      <name>CREATE TABLE AgeGroup (AgeGroup smallint, MinAge smallint, MaxAge smallint, AgeGroupDesc varchar(50), CTSKey smallint, MaxTotalHeats smallint, MaxReservedHeats smallint, CONSTRAINT AgeGroupPK PRIMARY KEY (AgeGroup))</name>
+    </AgeGroup>
+    <AltitudeAdjustment>
+      <load>altitudeadjustment.txt</load>
+      <name>CREATE TABLE AltitudeAdjustment (Altitude smallint, StrokeKey int, Distance smallint, Seconds real)</name>
+    </AltitudeAdjustment>
+    <Sessions>
+      <load>Sessions.txt</load>
+      <name>CREATE TABLE Sessions ([Session] varchar(1) UNIQUE, Bracket varchar(60), CTSKey smallint, AddPoints bit, CONSTRAINT SessionPK PRIMARY KEY ([Session]))</name>
+    </Sessions>
+    <Cntry>
+      <load>cntry.TXT</load>
+      <name>CREATE TABLE Cntry (Cntry varchar(3) UNIQUE, Name varchar(40), CntryID int identity, CONSTRAINT CntryPK PRIMARY KEY (Cntry))</name>
+    </Cntry>
+    <Conversion>
+      <load>conversion.txt</load>
+      <name>CREATE TABLE Conversion (StrokeKey int,Sex int,Distance smallint,Factor real,Seconds real)</name>
+    </Conversion>
+    <Distance>
+      <load>distance.txt</load>
+      <name>CREATE TABLE Distance (Distance smallint UNIQUE, CONSTRAINT DistancePK PRIMARY KEY (Distance))</name>
+    </Distance>
+    <GetTime>
+      <name>CREATE TABLE &amp;1 (MemberID int, Event varchar(4), Heat smallint, Lane smallint, Name varchar(255), Result real, Timer1 real, Timer2 real, Timer3 real, CONSTRAINT GetTimePK PRIMARY KEY (MemberID))</name>
+    </GetTime>
+    <Grade>
+      <load>Grade.txt</load>
+      <name>CREATE TABLE Grade (Grade smallint UNIQUE, [Desc] varchar(20), CONSTRAINT GradePK PRIMARY KEY (Grade))</name>
+    </Grade>
+    <LSC>
+      <load>lsc.TXT</load>
+      <name>CREATE TABLE LSC (LSC int identity,Code varchar(2),LSCDesc varchar(50), CONSTRAINT LSC_PK PRIMARY KEY (LSC))</name>
+    </LSC>
+    <EntriesByEvents>
+      <name>CREATE TABLE &amp;1 (MemberID int, IDNumber varchar(17), Name varchar(255), TeamName varchar(50) NOT NULL, TeamCode varchar(4), Active bit, Exhibition bit, BestTime real, IE smallint, RE smallint, CE smallint, CONSTRAINT EbE_PK PRIMARY KEY (MemberID))</name>
+    </EntriesByEvents>
+    <DQCode>
+      <load>DQCode.txt</load>
+      <name>CREATE TABLE DQCode (StrokeKey int, DQCode varchar(2), Description varchar(100), CONSTRAINT DQCodePK PRIMARY KEY (StrokeKey,DQCode))</name>
+    </DQCode>
+    <MeetResults>
+      <name>CREATE TABLE &amp;1 (MeetKey int identity, MeetID int, MeetDesc varchar(125), TeamName varchar(125), TeamCode varchar(4), MemberID int, IDNumber varchar(17), Event varchar(4), EventDesc varchar(125), [Session] varchar(1), EventType varchar(1), RelayTeam varchar(150), Active bit, Exhibition bit, [Date] smalldatetime, Name varchar(255), AgeGroup smallint, Age smallint, Sex int, Distance smallint, StrokeKey int, SeedTime real, LowTime real, HighTime real, Heat smallint, Lane smallint, Lap smallint, Place smallint, [Time] real, Notes varchar(255), Points single, CONSTRAINT MeetKey_PK PRIMARY KEY (MeetKey))</name>
+      <index>CREATE INDEX MemberID_IDX ON &amp;1 (MemberID)</index>
+    </MeetResults>
+    <Events>
+      <name>CREATE TABLE &amp;1 (Event varchar(4) UNIQUE, [Session] varchar(1) NOT NULL, EventType varchar(1) NOT NULL, StrokeKey int, Sex int, MinAge smallint, MaxAge smallint, Distance smallint, AgeGroup smallint, LowTime real, HighTime real, EntryFee money, CONSTRAINT EventPK PRIMARY KEY (Event))</name>
+    </Events>
+    <MeetScore>
+      <name>CREATE TABLE &amp;1 (ScoreKey int identity, Rank smallint, Score real, TeamName varchar(125) NOT NULL, CONSTRAINT ScorePK PRIMARY KEY (ScoreKey))</name>
+    </MeetScore>
+    <MeetStatus>
+      <name>CREATE TABLE &amp;1 (Seed bit, Manual bit, Event varchar(4) UNIQUE, Status smallint, [Session] varchar(1), EventDesc varchar(255), Heats smallint, Entries smallint, [Time] smalldatetime, CONSTRAINT SeedPK PRIMARY KEY (Event))</name>
+    </MeetStatus>
+    <Meets>
+      <name>CREATE TABLE Meets (MeetID int identity, MeetDesc varchar(125) NOT NULL, Type varchar(1) NOT NULL, Active bit, Course varchar(3) NOT NULL, StartDate smalldatetime, EndDate smalldatetime, Address varchar(50), City varchar(50), State varchar(50), PostalCode varchar(10), Cntry varchar(3), Altitude smallint, Lanes smallint, TimesUpdated bit, CONSTRAINT MeetIDPK PRIMARY KEY (MeetID))</name>
+    </Meets>
+    <Members>
+      <name>CREATE TABLE Members (MemberID int identity, TeamCode varchar(4), TeamName varchar(125) NOT NULL, IDNumber varchar(17), Active bit, Exhibition bit,  DiveCertified bit, LastName varchar(50) NOT NULL, FirstName varchar(50) NOT NULL, MI varchar(1), Sex int, Age smallint, Birthdate smalldatetime, Address varchar(50), City varchar(50), State varchar(50), PostalCode varchar(10), Cntry varchar(3), Parents varchar(50), HomePhone varchar(14), WorkPhone varchar(14), Grade smallint, Dues money, TShirt_Size smallint, Email varchar(50), Notes varchar(255), CONSTRAINT MemberIDPK PRIMARY KEY (MemberID))</name>
+    </Members>
+    <MembersBest>
+      <name>CREATE TABLE MembersBest (MemberBID int identity, TeamCode varchar(4), TeamName varchar(125), MemberID int, IDNumber varchar(17), Name varchar(255), Sex int, Age smallint, AgeGroup smallint, StrokeKey int, Distance smallint, MeetDesc varchar(125), EventType varchar(1), Event varchar(4), Place smallint, [Time] real, Notes varchar(255), ClassKey int, ClassTime real, CONSTRAINT MemberBIDPK PRIMARY KEY (MemberBID))</name>
+    </MembersBest>
+    <InitialMembersBest>
+      <name>CREATE TABLE InitialMembersBest (MemberBID int identity, TeamCode varchar(4), TeamName varchar(125), MemberID int, IDNumber varchar(17), Name varchar(125), Sex int, Age smallint, AgeGroup smallint, StrokeKey int, Distance smallint, MeetDesc varchar(50), EventType varchar(1), Event varchar(4), Place smallint, [Time] real, Notes varchar(255), ClassKey int, ClassTime real, CONSTRAINT MemberBIDPK PRIMARY KEY (MemberBID))</name>
+    </InitialMembersBest>
+    <Organization>
+      <load>organization.TXT</load>
+      <name>CREATE TABLE Organization (Type smallint UNIQUE, OrgDesc varchar(20), CONSTRAINT TypePK PRIMARY KEY (Type))</name>
+    </Organization>
+    <Points>
+      <load>POINTS.TXT</load>
+      <name>CREATE TABLE Points (PID int identity, Lanes smallint, [Session] varchar(1), EventType varchar(1), Points varchar(50), ExcludeLanes varchar(50), CONSTRAINT PIDPK PRIMARY KEY (PID))</name>
+    </Points>
+	<ImprovementScoring>
+      <load>ImprovementScoring.txt</load>
+	  <name>CREATE TABLE ImprovementScoring (PID int identity, SlowRange real, FastRange real, Points smallint, CompletedPoints smallint, CONSTRAINT PIDPK PRIMARY KEY (PID))</name>
+    </ImprovementScoring>
+    <Registration>
+      <load>registration.TXT</load>
+      <name>CREATE TABLE Registration (Type smallint UNIQUE, RegDesc varchar(50), CONSTRAINT TypePK PRIMARY KEY (Type))</name>
+    </Registration>
+    <Sex>
+      <load>sex.TXT</load>
+      <name>CREATE TABLE Sex (Sex int UNIQUE, SexDesc varchar(10) NOT NULL, CTSKey smallint, CONSTRAINT SexPK PRIMARY KEY (SEX))</name>
+    </Sex>
+    <State>
+      <load>STATE.TXT</load>
+      <name>CREATE TABLE State (State varchar(2) NOT NULL, Name varchar(20) NOT NULL, StateID int identity, CONSTRAINT StatePK PRIMARY KEY (State))</name>
+    </State>
+    <Strokes>
+      <load>Strokes.txt</load>
+      <name>CREATE TABLE Strokes (StrokeKey int, StrokeName varchar(50), MedleyOrder smallint, CONSTRAINT StrokeKeyPK PRIMARY KEY (StrokeKey))</name>
+    </Strokes>
+    <Teams>
+      <name>CREATE TABLE Teams (TeamCode varchar(4) NOT NULL, TeamName varchar(125) NOT NULL UNIQUE, Active bit, Organization smallint, Registration smallint, LSC int, Address varchar(50), City varchar(50), State varchar(50), PostalCode varchar(10), Cntry varchar(3), Phone varchar(14), Notes varchar(255), Email varchar(50), CONSTRAINT TeamNamePK PRIMARY KEY (TeamName))</name>
+    </Teams>
+    <TimeClass>
+      <load>TimeClass.txt</load>
+      <name>CREATE TABLE TimeClass (ClassKey int identity, ClassName varchar(50), Fastest smallint, CONSTRAINT ClassKeyPK PRIMARY KEY (ClassKey))</name>
+    </TimeClass>
+    <Times>
+      <load>Times.txt</load>
+      <name>CREATE TABLE Times (TimeKey int identity, AgeGroup smallint, Sex int, Distance smallint, Course varchar(3), StrokeKey int, ClassKey int, [Time] real, CONSTRAINT TimeKeyPK PRIMARY KEY (TimeKey))</name>
+    </Times>
+    <TempTimes>
+      <name>CREATE TABLE &amp;1 (TimeKey int identity, AgeGroup smallint, Sex int, Distance smallint, Course varchar(3), StrokeKey int, ClassKey int, [Time] real, [TimeStamp] int, CONSTRAINT &amp;1_PK PRIMARY KEY (TimeKey))</name>
+    </TempTimes>
+    <Type>
+      <load>Type.TXT</load>
+      <name>CREATE TABLE Type (Type varchar(1) UNIQUE, TypeDesc varchar(22), CONSTRAINT TypePK PRIMARY KEY (Type))</name>
+    </Type>
+    <Winswim>
+      <name>CREATE TABLE Winswim (Version varchar(10), UserName varchar(50), TeamName varchar(125), LCID smallint)</name>
+    </Winswim>
+  </CreateTables>
+  <ExecuteSQL>
+    <sql_000>
+      <name>SELECT Teams.TeamCode, Members.TeamName, Members.MemberID, Members.Active, Members.IDNumber, LTrim(members.lastname)+', '+LTrim(members.firstname) AS Name, Members.Exhibition, Members.Age, Members.Sex, &amp;1.Event, &amp;1.[Session], &amp;1.EventType, &amp;1.StrokeKey, &amp;1.AgeGroup, &amp;1.MinAge, &amp;1.MaxAge, &amp;1.Distance, &amp;1.LowTime, &amp;1.HighTime, &amp;1.EntryFee, Strokes.StrokeName, AgeGroup.AgeGroupDesc, 0 AS SeedTime FROM (&amp;1 INNER JOIN AgeGroup ON &amp;1.AgeGroup = AgeGroup.AgeGroup) INNER JOIN Strokes ON &amp;1.StrokeKey = Strokes.StrokeKey, Members INNER JOIN Teams ON Members.TeamName = Teams.TeamName WHERE (((Members.Active)=True) AND ((Members.Age)&gt;=[&amp;1].[minage] And (Members.Age)&lt;=[&amp;1].[maxage]) AND ((&amp;1.Sex)=2 Or (&amp;1.Sex)=[members].[sex])) ORDER BY Members.MemberID, LEN(&amp;1.Event), &amp;1.Event;</name>
+      <test>"Meet000_Events"</test>
+    </sql_000>
+    <sql_001>
+      <name>INSERT INTO MembersBest ( TeamName, TeamCode, MemberID, IDNumber, Name, AgeGroup, Age, Sex, Distance, Event, EventType, StrokeKey, Place, [Time] ) SELECT DISTINCTROW MembersJoinEvents.TeamName, MembersJoinEvents.TeamCode, MembersJoinEvents.MemberID, MembersJoinEvents.IDNumber, MembersJoinEvents.Name, MembersJoinEvents.AgeGroup, MembersJoinEvents.Age, MembersJoinEvents.Sex, MembersJoinEvents.Distance, MembersJoinEvents.Event, MembersJoinEvents.EventType, MembersJoinEvents.StrokeKey, 0 AS Place, 0 AS [Time] FROM MembersJoinEvents LEFT JOIN MembersBest ON MembersJoinEvents.MemberID = MembersBest.MemberID ORDER BY MembersJoinEvents.TeamName, MembersJoinEvents.MemberID, MembersJoinEvents.StrokeKey;</name>
+    </sql_001>
+    <sql_002>
+      <name>SELECT Members.TeamName, Members.TeamCode, Members.MemberID, &amp;1.Event, LTrim(members.lastname)+', '+LTrim(members.firstname) AS Name, &amp;1.Sex, Members.Age, &amp;1.StrokeKey, &amp;1.AgeGroup, Strokes.StrokeName, AgeGroup.AgeGroupDesc, &amp;1.[Session], &amp;1.EventType, &amp;1.Distance, &amp;1.MinAge, &amp;1.MaxAge FROM Members, (&amp;1 INNER JOIN Strokes ON &amp;1.StrokeKey = Strokes.StrokeKey) INNER JOIN AgeGroup ON &amp;1.AgeGroup = AgeGroup.AgeGroup WHERE (((Members.TeamName)='&amp;2') AND ((Members.MemberID)=&amp;3) AND ((&amp;1.Sex)=2 Or (&amp;1.Sex)=[members].[sex]) AND ((Members.Age)&gt;=[&amp;1].[minage] And (Members.Age)&lt;=[&amp;1].[maxage])) ORDER BY Members.TeamName, Members.MemberID, &amp;1.Event;</name>
+    </sql_002>
+    <sql_003>
+      <name>SELECT Members.* From Members &amp;1 ORDER BY Members.TeamName, Members.LastName, Members.FirstName</name>
+    </sql_003>
+    <sql_004>
+      <name>SELECT Members.TeamName, Members.TeamCode, Members.MemberID, Members.IDNumber, LTrim(members.lastname)+', '+LTrim(members.firstname) AS Name, Members.Active, Members.Age, Members.Exhibition, Events.Event, Events.AgeGroup, Members.Sex, Events.Distance, Events.StrokeKey, Events.EventType FROM Members, Events INNER JOIN Strokes ON Events.StrokeKey = Strokes.StrokeKey WHERE (((Members.Active)=-1) AND ((Members.Age)&gt;=[Events].[minage] And (Members.Age)&lt;=[Events].[maxage]) AND ((Events.Sex)=2 Or (Events.Sex)=[members].[sex]))</name>
+    </sql_004>
+    <sql_005>
+      <name>INSERT INTO &amp;2 SELECT &amp;1.* FROM &amp;1&amp;3</name>
+      <test>"Temp","Members"," ORDER BY Members.MemberID"</test>
+    </sql_005>
+    <sql_006>
+      <name>UPDATE (&amp;1 INNER JOIN &amp;2 ON &amp;1.Event = &amp;2.Event) INNER JOIN Meets ON &amp;1.MeetID = Meets.MeetID SET &amp;1.[Session] = &amp;2.[Session], &amp;1.EventType = &amp;2.Eventtype, &amp;1.LowTime = &amp;2.lowtime, &amp;1.HighTime = &amp;2.hightime, &amp;1.Distance = &amp;2.distance, &amp;1.StrokeKey = &amp;2.strokekey, &amp;1.[Date] = meets.startdate, &amp;1.Place = 0, &amp;1.[Time] = 0, &amp;1.Points = 0, &amp;1.Notes = '' WHERE (((&amp;1.Event)=(&amp;2.Event)))</name>
+      <test>"Meet000","Meet000_Events"</test>
+    </sql_006>
+    <sql_007>
+      <name>SELECT &amp;1.MemberBID, &amp;1.Distance, &amp;1.EventType, &amp;1.StrokeKey, &amp;1.[Time], &amp;1.MemberID FROM &amp;1 ORDER BY &amp;1.TeamName, &amp;1.MemberID, &amp;1.EventType, &amp;1.StrokeKey, &amp;1.Distance, &amp;1.[Time] DESC</name>
+      <test>"MembersBest"</test>
+    </sql_007>
+    <sql_008>
+      <name>UPDATE (&amp;1 INNER JOIN Meets ON &amp;1.MeetID = Meets.MeetID) INNER JOIN MembersBest ON (&amp;1.StrokeKey = MembersBest.StrokeKey) AND (&amp;1.Distance = MembersBest.Distance) AND (&amp;1.EventType = MembersBest.EventType) AND (&amp;1.TeamName = MembersBest.TeamName) AND (&amp;1.MemberID = MembersBest.MemberID) SET MembersBest.[Time] = &amp;1.[time], MembersBest.MeetDesc = meets.meetdesc, MembersBest.Place = &amp;1.place, MembersBest.Notes = &amp;1.notes, MembersBest.Event = &amp;1.Event WHERE (((MembersBest.[Time])&gt;[&amp;1].[time] Or (MembersBest.[Time])=0) AND ((&amp;1.Active)=-1) AND ((&amp;1.Place) &gt;= 0 OR (&amp;1.Place = -5)) AND ((&amp;1.[Time])&gt;0))</name>
+      <test>"Meet000"</test>
+    </sql_008>
+    <sql_009>
+      <name>UPDATE (&amp;1 INNER JOIN &amp;2 ON &amp;1.Event = &amp;2.Event) INNER JOIN Meets ON &amp;1.MeetID = Meets.MeetID SET &amp;1.[Session] = &amp;2.[Session], &amp;1.EventType = &amp;2.Eventtype, &amp;1.LowTime = &amp;2.LowTime, &amp;1.HighTime = &amp;2.HighTime, &amp;1.Distance = &amp;2.Distance, &amp;1.StrokeKey = &amp;2.StrokeKey, &amp;1.[Date] = meets.startdate WHERE (((&amp;1.Event)=(&amp;2.Event)))</name>
+      <test>"Meet000","Meet000_Events"</test>
+    </sql_009>
+    <sql_010>
+      <name>DELETE MembersBest.* from MembersBest WHERE ((MembersBest.Time = 0))</name>
+    </sql_010>
+    <sql_011>
+      <name>SELECT &amp;1.TeamName, &amp;1.MemberID, Members.Active, &amp;1.IDNumber, &amp;1.Name, &amp;1.Sex FROM &amp;1 LEFT JOIN Members ON &amp;1.MemberID = Members.MemberID ORDER BY &amp;1.TeamName, &amp;1.Name</name>
+    </sql_011>
+    <sql_012>
+      <name>SELECT &amp;1.* FROM &amp;1 &amp;2 ORDER BY &amp;1.TeamName, &amp;1.Name, &amp;1.StrokeKey, &amp;1.Distance</name>
+      <test>" AND (&amp;1.MemberID &gt; 1)"</test>
+    </sql_012>
+    <sql_013>
+      <name>SELECT &amp;1.* INTO &amp;2 From &amp;1 &amp;3</name>
+    </sql_013>
+    <sql_014>
+      <name>SELECT &amp;1.* INTO &amp;2 FROM &amp;1 ORDER BY &amp;1.Event, &amp;1.SeedTime &amp;3</name>
+    </sql_014>
+    <sql_015>
+      <name>SELECT &amp;1.* INTO &amp;2 FROM &amp;1 ORDER BY &amp;1.Event, &amp;1.Lane, &amp;1.Heat DESC, &amp;1.SeedTime &amp;3</name>
+    </sql_015>
+    <sql_016>
+      <name>SELECT &amp;1.* INTO &amp;2 FROM &amp;1 WHERE ((&amp;1.Active=-1))</name>
+    </sql_016>
+    <sql_017>
+      <name>INSERT INTO &amp;2 SELECT &amp;1.* FROM &amp;1 WHERE ((&amp;1.Active=-1))</name>
+    </sql_017>
+    <sql_018>
+      <name>SELECT &amp;1.* INTO &amp;2 FROM &amp;1 WHERE (&amp;1.Active=-1) &amp;3</name>
+    </sql_018>
+    <sql_019>
+      <name>SELECT &amp;1.* FROM &amp;1 &amp;2</name>
+    </sql_019>
+    <sql_020>
+      <name>DELETE &amp;1.* FROM &amp;1 WHERE (&amp;1.Place=0 AND &amp;1.Time=0)</name>
+    </sql_020>
+    <sql_021>
+      <name>UPDATE &amp;1 SET &amp;1.Place = -5 WHERE (((&amp;1.AgeGroup)&lt;=&amp;2) AND &amp;1.Place = 0)</name>
+    </sql_021>
+    <sql_022>
+      <name>SELECT Strokes.StrokeName, MembersBest.Distance, MembersBest.Time, MembersBest.Name, MembersBest.MemberID FROM MembersBest INNER JOIN Strokes ON MembersBest.StrokeKey = Strokes.StrokeKey WHERE (((MembersBest.MemberID)=&amp;1) and MembersBest.TeamName = '&amp;2')</name>
+    </sql_022>
+    <sql_023>
+      <name>SELECT &amp;1.MemberID, &amp;1.MeetDesc, &amp;1.Name, &amp;1.EventType, &amp;1.Sex, &amp;1.StrokeKey, &amp;1.Distance, &amp;1.EventDesc, &amp;1.Place, &amp;1.Time, Strokes.StrokeName FROM &amp;1 INNER JOIN Strokes ON &amp;1.StrokeKey = Strokes.StrokeKey WHERE (((&amp;1.MemberID)=&amp;2) and &amp;1.TeamName = '&amp;3')</name>
+    </sql_023>
+    <sql_024>
+      <name>SELECT DISTINCT MembersBest.MemberID, MembersBest.Name FROM MembersBest WHERE (((MembersBest.TeamName)='&amp;1')) ORDER BY MembersBest.Name</name>
+    </sql_024>
+    <sql_025>
+      <name>SELECT MembersBest.MemberID, MembersBest.Name, MembersBest.AgeGroup, MembersBest.StrokeKey, MembersBest.Time, MembersBest.TeamName FROM MembersBest INNER JOIN Members ON (MembersBest.TeamName = Members.TeamName) AND (MembersBest.MemberID = Members.MemberID) WHERE (((MembersBest.AgeGroup)=&amp;2) AND ((MembersBest.TeamName)='&amp;1') AND ((Members.Sex)=&amp;3)) ORDER BY MembersBest.Name, MembersBest.StrokeKey</name>
+    </sql_025>
+    <sql_026>
+      <name>SELECT Strokes.StrokeName, Strokes.StrokeKey FROM Strokes ORDER by Strokes.StrokeKey</name>
+    </sql_026>
+    <sql_027>
+      <name>UPDATE &amp;1 SET &amp;1.Notes = '', &amp;1.[Time] = 0, &amp;1.Place = 0, &amp;1.Lane = 0, &amp;1.Heat = 0, &amp;1.Points = 0</name>
+    </sql_027>
+    <sql_028>
+      <name>UPDATE &amp;1 INNER JOIN MembersBest ON (&amp;1.StrokeKey = MembersBest.StrokeKey) AND (&amp;1.Distance = MembersBest.Distance) AND (&amp;1.MemberID = MembersBest.MemberID) AND (&amp;1.TeamName = MembersBest.TeamName) SET &amp;1.SeedTime = membersbest.Time WHERE (((MembersBest.EventType)='I'));</name>
+    </sql_028>
+    <sql_029>
+      <name>delete times.* from times where times.timekey = &amp;1</name>
+    </sql_029>
+    <sql_030>
+      <name>SELECT MembersJoinEvents.TeamName, MembersJoinEvents.MemberID, MembersJoinEvents.Name, MembersJoinEvents.Event, MembersJoinEvents!Event &amp; '-' &amp; sex.sexdesc &amp; ' ' &amp; agegroup.agegroupdesc &amp; ' ' &amp; membersjoinEvents.distance &amp; ' ' &amp; strokes.strokename AS [Desc] FROM (((MembersJoinEvents LEFT JOIN &amp;1 ON (MembersJoinEvents.Event = &amp;1.Event) AND (MembersJoinEvents.MemberID = &amp;1.MemberID) AND (MembersJoinEvents.TeamName = &amp;1.TeamName)) INNER JOIN AgeGroup ON MembersJoinEvents.AgeGroup = AgeGroup.AgeGroup) INNER JOIN Strokes ON MembersJoinEvents.StrokeKey = Strokes.StrokeKey) INNER JOIN Sex ON MembersJoinEvents.Sex = Sex.Sex WHERE (((&amp;1.Event) Is Null)&amp;2) ORDER BY MembersJoinEvents.Event, MembersJoinEvents.Name</name>
+    </sql_030>
+    <sql_031>
+      <name>SELECT &amp;1.TeamName, &amp;1.Event, &amp;1.Heat, &amp;1.Place FROM &amp;1 WHERE (&amp;1.EventType = '&amp;2' AND &amp;1.Place > 0) ORDER BY &amp;1.Event, &amp;1.TeamName, &amp;1.Heat, &amp;1.Place</name>
+    </sql_031>
+    <sql_032>
+      <name>UPDATE &amp;1 SET &amp;2</name>
+    </sql_032>
+    <sql_033>
+      <name>INSERT INTO &amp;5 SELECT Times.* FROM Times WHERE (((Times.StrokeKey)=&amp;1) AND ((Times.Sex)=&amp;2) AND ((Times.Distance)=&amp;3) AND ((Times.Course)='&amp;4') AND ((Times.AgeGroup)=&amp;6))</name>
+    </sql_033>
+    <sql_034>
+      <name>UPDATE &amp;1 SET &amp;1.MeetDesc = '&amp;2', &amp;1.MeetID = &amp;3</name>
+    </sql_034>
+    <sql_035>
+      <name>SELECT &amp;1.MeetDesc, Meets.Course, Teams.Organization, Teams.LSC, Teams.TeamCode, &amp;1.TeamName, &amp;1.MemberID, &amp;1.IDNumber, &amp;1_Events.[Session], &amp;1.EventType, &amp;1.Event, &amp;1.Date, &amp;1.Name, &amp;1.Sex, &amp;1.Distance, &amp;1.StrokeKey, &amp;1.Points, &amp;1.SeedTime, &amp;1.Heat, &amp;1.Lane, &amp;1.Lap, &amp;1.RelayTeam, &amp;1.Place, &amp;1.Time, Members.Age, Members.Cntry, Members.Birthdate, Members.FirstName, Members.LastName, Members.MI, &amp;1_Events.MinAge, &amp;1_Events.MaxAge, &amp;1_Events.LowTime, &amp;1_Events.HighTime, &amp;1_Events.EntryFee FROM (((&amp;1 INNER JOIN &amp;1_Events ON &amp;1.Event = &amp;1_Events.Event) INNER JOIN Teams ON &amp;1.TeamName = Teams.TeamName) INNER JOIN Meets ON &amp;1.MeetID = Meets.MeetID) INNER JOIN Members ON (&amp;1.MemberID = Members.MemberID) AND (&amp;1.TeamName = Members.TeamName) WHERE (&amp;2) ORDER BY &amp;1.TeamName, &amp;1.EventType, Len(&amp;1.Event), &amp;1.Event, &amp;1.Heat, &amp;1.RelayTeam, &amp;1.Lap, &amp;1.Lane, &amp;1.MemberID</name>
+    </sql_035>
+    <sql_036>
+      <name>UPDATE &amp;1 INNER JOIN &amp;2 ON (&amp;1.Heat = &amp;2.Heat) AND (&amp;1.Event = &amp;2.Event) AND (&amp;1.MemberID = &amp;2.MemberID) SET &amp;1.Lane = &amp;2.Lane, &amp;1.[Time] = &amp;2.Result, &amp;1.Place = 0, &amp;1.Points=0, &amp;1.Notes=''</name>
+    </sql_036>
+    <sql_037>
+      <name>DELETE Members.* from Members where ((Members.TeamName = '&amp;1'))</name>
+    </sql_037>
+    <sql_038>
+      <name>INSERT INTO &amp;1 (MemberID, Event, Heat, Name, Lane, Result, Timer1, Timer2, Timer3) SELECT DISTINCTROW &amp;2.MemberID, &amp;2.Event, &amp;2.Heat, &amp;2.Name, &amp;2.Lane, 0 as Result, 0 as Timer1, 0 as Timer2, 0 as Timer3 FROM &amp;2 WHERE &amp;3 ORDER BY Event, Heat, Lane</name>
+    </sql_038>
+    <sql_039>
+      <name>UPDATE Times INNER JOIN &amp;1 ON Times.TimeKey = &amp;1.TimeKey SET Times.AgeGroup = &amp;1.agegroup, Times.Sex = &amp;1.sex, Times.Distance = &amp;1.distance, Times.Course = &amp;1.course, Times.StrokeKey = &amp;1.strokekey, Times.ClassKey = &amp;1.classkey, Times.[Time] = &amp;1.time WHERE (((&amp;1.TimeStamp)&lt;&gt;0))</name>
+    </sql_039>
+    <sql_040>
+      <name>SELECT &amp;1.[Session], &amp;1.EventType, &amp;1.StrokeKey, &amp;1.Sex, &amp;1.AgeGroup, &amp;1.Distance, &amp;1.Event FROM &amp;1 WHERE (((&amp;1.[Session]) In (SELECT [Session] FROM [&amp;1] As Tmp GROUP BY [Session],[EventType],[StrokeKey],[Sex],[AgeGroup],[Distance] HAVING Count(*)&gt;1  And [EventType] = [&amp;1].[EventType] And [StrokeKey] = [&amp;1].[StrokeKey] And [Sex] = [&amp;1].[Sex] And [AgeGroup] = [&amp;1].[AgeGroup] And [Distance] = [&amp;1].[Distance]))) ORDER BY &amp;1.[Session], &amp;1.EventType, &amp;1.StrokeKey, &amp;1.Sex, &amp;1.AgeGroup, &amp;1.Distance</name>
+    </sql_040>
+    <sql_041>
+      <name>UPDATE &amp;1 SET &amp;1.&amp;2 = '&amp;4' WHERE (&amp;1.TeamName = '&amp;3')</name>
+    </sql_041>
+    <sql_042>
+      <name>UPDATE &amp;1 SET &amp;1.&amp;2 = 0</name>
+    </sql_042>
+    <sql_043>
+      <name>UPDATE &amp;1 INNER JOIN Times ON (&amp;1.AgeGroup = Times.AgeGroup) AND (&amp;1.Sex = Times.Sex) AND (&amp;1.Distance = Times.Distance) AND (&amp;1.StrokeKey = Times.StrokeKey) SET &amp;1.&amp;4 = times.time WHERE (((Times.Course)='&amp;2') AND ((Times.ClassKey)=&amp;3))</name>
+    </sql_043>
+    <sql_044>
+      <name>SELECT &amp;1.Event, &amp;1.[Session], &amp;1.EventType, &amp;1.MinAge, &amp;1.MaxAge, &amp;1.StrokeKey, &amp;1.AgeGroup, Strokes.StrokeName, AgeGroup.AgeGroupDesc, &amp;1.Sex, Sex.SexDesc, &amp;1.Distance FROM ((&amp;1 INNER JOIN Strokes ON &amp;1.StrokeKey = Strokes.StrokeKey) INNER JOIN AgeGroup ON &amp;1.AgeGroup = AgeGroup.AgeGroup) INNER JOIN Sex ON &amp;1.Sex = Sex.Sex &amp;2</name>
+    </sql_044>
+    <sql_045>
+      <name>SELECT &amp;1.Event, COUNT(&amp;1.Event) as EventCount FROM &amp;1 GROUP BY &amp;1.Event ORDER BY LEN(&amp;1.Event), &amp;1.Event</name>
+    </sql_045>
+    <sql_046>
+      <name>DELETE &amp;1.* from &amp;1 where &amp;2</name>
+    </sql_046>
+    <sql_047>
+      <name>SELECT &amp;1.Event, &amp;1.EventType, &amp;1.StrokeKey, &amp;1.Sex, &amp;1.AgeGroup, &amp;1.Distance, 'F' AS [Session], 0 AS MinAge, 0 AS MaxAge, 0 AS LowTime, 0 AS HighTime, 0 AS EntryFee FROM &amp;1 ORDER BY &amp;1.Event</name>
+    </sql_047>
+    <sql_048>
+      <name>DELETE Members.* from Members WHERE ((Members.MemberID = &amp;1))</name>
+    </sql_048>
+    <sql_049>
+      <name>SELECT &amp;1.Event, &amp;1.Heat, &amp;1.Lane, &amp;1.Lap, &amp;1.TeamName, &amp;1.MemberID, &amp;1.Active, &amp;1.IDNumber, &amp;1.Name, &amp;1.Exhibition, &amp;1.Age, &amp;1.AgeGroup, &amp;1.StrokeKey, Strokes.StrokeName, AgeGroup.AgeGroupDesc, AgeGroup.MinAge, AgeGroup.MaxAge, &amp;1.Distance, &amp;1.Sex, &amp;1.SeedTime, &amp;1.[Session], &amp;1.EventType, &amp;1.RelayTeam FROM (&amp;1 INNER JOIN Strokes ON &amp;1.StrokeKey = Strokes.StrokeKey) INNER JOIN AgeGroup ON &amp;1.AgeGroup = AgeGroup.AgeGroup &amp;2 ORDER BY &amp;1.[Session] DESC, LEN(&amp;1.Event), &amp;1.Event, &amp;1.Heat, &amp;1.Lane, &amp;1.RelayTeam, &amp;1.Lap, &amp;1.SeedTime, &amp;1.Name</name>
+    </sql_049>
+    <sql_050>
+      <name>SELECT First(&amp;1.TeamName) AS [TeamName], Count(&amp;1.TeamName) AS NumberOfDups FROM &amp;1 GROUP BY &amp;1.TeamName HAVING (((Count(&amp;1.TeamName))&gt;1))</name>
+    </sql_050>
+    <sql_051>
+      <name>UPDATE &amp;1 SET &amp;1.[Session] = '&amp;7', &amp;1.Event = '&amp;8', &amp;1.Heat = &amp;9, &amp;1.Lane = &amp;10, &amp;1.RelayTeam = '&amp;11', &amp;1.Lap = &amp;12 WHERE ((&amp;1.TeamName ='&amp;2') AND (&amp;1.MemberID = &amp;3) AND (&amp;1.[Session] = '&amp;4') AND (&amp;1.Event = '&amp;5') AND (&amp;1.Heat = &amp;6))</name>
+    </sql_051>
+    <sql_052>
+      <name>SELECT Teams.TeamCode, Members.TeamName, Members.MemberID, Members.Active, Members.IDNumber, LTrim(members.lastname)+', '+LTrim(members.firstname) AS Name, Members.Exhibition, Members.Age, Members.Sex, &amp;1.Event, &amp;1.[Session], &amp;1.EventType, &amp;1.StrokeKey, &amp;1.AgeGroup, &amp;1.MinAge, &amp;1.MaxAge, &amp;1.Distance, &amp;1.LowTime, &amp;1.HighTime, &amp;1.EntryFee, Strokes.StrokeName, AgeGroup.AgeGroupDesc, 0 AS SeedTime FROM (&amp;1 INNER JOIN AgeGroup ON &amp;1.AgeGroup = AgeGroup.AgeGroup) INNER JOIN Strokes ON &amp;1.StrokeKey = Strokes.StrokeKey, Members INNER JOIN Teams ON Members.TeamName = Teams.TeamName WHERE (((Members.MemberID)=&amp;2) AND ((Members.TeamName)='&amp;3') AND ((&amp;1.Event)='&amp;4'))</name>
+    </sql_052>
+    <sql_053>
+      <name>SELECT Members.TeamName, Members.Active, Members.Exhibition, LTrim(members.lastname)+', '+LTrim(members.firstname) AS Name, Members.MemberID, Members.IDNumber, Members.Age, Members.Sex FROM Members ORDER BY Members.TeamName, &amp;1 Members.lastname, Members.firstname</name>
+    </sql_053>
+    <sql_054>
+      <name>DELETE Members.* from Members WHERE ((Members.TeamName = '&amp;1') AND (Members.Age &gt;= &amp;2) AND (Members.Age &lt;= &amp;3))</name>
+    </sql_054>
+    <sql_055>
+      <name>SELECT &amp;1.Event, &amp;1.[Session], &amp;1.EventType, &amp;1.Sex, &amp;1.StrokeKey, Strokes.StrokeName, &amp;1.Distance, AgeGroup.AgeGroupDesc, &amp;1.AgeGroup, &amp;1.MinAge, &amp;1.MaxAge FROM (&amp;1 INNER JOIN Strokes ON &amp;1.StrokeKey = Strokes.StrokeKey) INNER JOIN AgeGroup ON &amp;1.AgeGroup = AgeGroup.AgeGroup ORDER BY LEN(&amp;1.Event), &amp;1.Event</name>
+    </sql_055>
+    <sql_056>
+      <name>SELECT Count(MembersBest.MemberID) AS CountOfMemberID, Members.MemberID, Members.IDNumber, MembersBest.TeamName, MembersBest.Name, MembersBest.Sex, MembersBest.Age, MembersBest.AgeGroup, AgeGroup.AgeGroupDesc, AgeGroup.MinAge, AgeGroup.MaxAge, Members.Active, Members.Exhibition FROM (MembersBest INNER JOIN AgeGroup ON MembersBest.AgeGroup = AgeGroup.AgeGroup) INNER JOIN Members ON MembersBest.MemberID = Members.MemberID GROUP BY MembersBest.TeamName, Members.MemberID, Members.IDNumber, MembersBest.Name, MembersBest.Sex, MembersBest.Age, MembersBest.AgeGroup, AgeGroup.AgeGroupDesc, AgeGroup.MinAge, AgeGroup.MaxAge, Members.Active, Members.Exhibition ORDER BY MembersBest.TeamName, &amp;1 MembersBest.Name;</name>
+    </sql_056>
+    <sql_057>
+      <name>SELECT First(&amp;1.[Session]) AS [Session], First(&amp;1.EventType) AS EventType, First(&amp;1.AgeGroup) AS AgeGroup, First(&amp;1.Sex) AS Sex, First(&amp;1.Distance) AS Distance, First(&amp;1.StrokeKey) AS StrokeKey FROM &amp;1 GROUP BY &amp;1.[Session], &amp;1.EventType, &amp;1.AgeGroup, &amp;1.Sex, &amp;1.Distance, &amp;1.StrokeKey HAVING (((Count(&amp;1.[Session]))>1) AND ((Count(&amp;1.StrokeKey))>1));</name>
+    </sql_057>
+    <sql_058>
+      <name>UPDATE &amp;1 INNER JOIN &amp;2 ON (&amp;1.Session = &amp;2.Session) AND (&amp;1.EventType = &amp;2.EventType) AND (&amp;1.AgeGroup = &amp;2.AgeGroup) AND (&amp;1.StrokeKey = &amp;2.StrokeKey) AND (&amp;1.Sex = &amp;2.Sex) AND (&amp;1.Distance = &amp;2.Distance) SET &amp;1.Event = &amp;2.Event;</name>
+    </sql_058>
+    <sql_059>
+      <name>SELECT Members.TeamName, Members.MemberID, Members.IDNumber, Members.LastName, Members.FirstName, Members.MI, Members.Sex, Members.BirthDate, Teams.LSC FROM Members INNER JOIN Teams ON Members.TeamName = Teams.TeamName ORDER BY Members.TeamName, Members.MemberID;</name>
+    </sql_059>
+    <sql_060>
+      <name>SELECT MembersBest.MemberBID, Times.Course, MembersBest.Time, Times.ClassKey, Times.Time INTO &amp;1 FROM MembersBest INNER JOIN Times ON (MembersBest.AgeGroup = Times.AgeGroup) AND (MembersBest.Sex = Times.Sex) AND (MembersBest.Distance = Times.Distance) AND (MembersBest.StrokeKey = Times.StrokeKey) WHERE (((Times.Course)='&amp;2') AND ((MembersBest.Time)&lt;=[times].[time])) ORDER BY Times.Time;</name>
+    </sql_060>
+    <sql_061>
+      <name>UPDATE MembersBest INNER JOIN (SELECT t1.* FROM &amp;1 AS t1 LEFT JOIN &amp;1 AS t2 ON (t2.times_time&lt;t1.times_time Or (t2.times_time=t1.times_time And t2.membersbest_time&gt;t2.membersbest_time)) AND (t1.memberbid=t2.memberbid) WHERE t2.memberbid is null ORDER BY t1.memberbid) as s1  ON MembersBest.MemberBID = s1.MemberBID SET MembersBest.ClassKey = [s1].[classkey], MembersBest.ClassTime = [s1].[times_time];</name>
+    </sql_061>
+    <sql_062>
+      <name>SELECT MembersBest.* INTO &amp;1 FROM MembersBest WHERE MembersBest.EventType ='&amp;2' AND MembersBest.StrokeKey = &amp;3 AND MembersBest.Time &gt; 0;</name>
+    </sql_062>
+    <sql_063>
+      <name>SELECT &amp;1.Active, &amp;1.Sex, &amp;1.Points, &amp;1.Place, &amp;1.Time, &amp;1.Distance, &amp;1.[Date], &amp;1.Exhibition, &amp;1.Name, &amp;1.MeetDesc, &amp;1.TeamName, &amp;1.Event, &amp;1.Age, &amp;1.EventDesc, &amp;1.EventType, &amp;1.[Session], AgeGroup.AgeGroupDesc, Strokes.StrokeName, Meets.Course FROM ((&amp;1 INNER JOIN AgeGroup ON &amp;1.AgeGroup = AgeGroup.AgeGroup) INNER JOIN Strokes ON &amp;1.StrokeKey = Strokes.StrokeKey) INNER JOIN Meets ON &amp;1.MeetID = Meets.MeetID &amp;2;</name>
+    </sql_063>
+    <sql_064>
+      <name>SELECT &amp;1.TeamName, &amp;1.Event, &amp;1.Name, &amp;1.MeetKey FROM &amp;1 WHERE (((&amp;1.TeamName) In (SELECT [TeamName] FROM [&amp;1] As Tmp GROUP BY [TeamName],[Event],[Name] HAVING Count(*)&gt;1  And [Event] = [&amp;1].[Event] And [Name] = [&amp;1].[Name])))ORDER BY &amp;1.TeamName, &amp;1.Event, &amp;1.Name, &amp;1.MeetKey DESC;</name>
+    </sql_064>
+    <sql_065>
+      <name>INSERT INTO &amp;1_Score ( rank, score, teamname ) SELECT DISTINCT 0 AS expr1, 0 AS Expr2, &amp;1.teamname FROM &amp;1 LEFT JOIN &amp;1_score ON &amp;1.teamname=&amp;1_score.TeamName WHERE (((&amp;1_score.teamname) Is Null)) ORDER BY &amp;1.teamname;</name>
+    </sql_065>
+    <sql_066>
+      <name>Select &amp;1.Event, &amp;1.Name, &amp;1.TeamName, &amp;1.Heat, &amp;1.Lane, &amp;1.Place, &amp;1.Time, &amp;1.Points from &amp;1 &amp;2;</name>
+    </sql_066>
+    <sql_067>
+      <name>UPDATE &amp;1 SET &amp;1.Score = &amp;3, &amp;1.Rank = &amp;4 WHERE &amp;1.TeamName ='&amp;2';</name>
+    </sql_067>
+    <sql_068>
+      <name>INSERT INTO &amp;1_status ([Time], seed, manual, heats, entries, status, event, eventdesc, [session] ) SELECT DISTINCT '&amp;3' as expr6, 0 AS expr1, 0 AS expr2, 0 AS expr3, 0 AS expr4, 0 AS expr5, &amp;1_events.event, cstr([&amp;1_events].[event]) + ' - ' + trim([sex].[sexdesc] ) + ' ' + trim(agegroup.agegroupdesc) + ' ' + cstr(&amp;1_events.distance) + ' &amp;2 ' + trim(strokes.strokename) AS eventdesc, &amp;1_events.session FROM (((&amp;1_events LEFT JOIN &amp;1_status ON &amp;1_events.event = &amp;1_status.event) INNER JOIN AgeGroup ON &amp;1_events.AgeGroup = AgeGroup.AgeGroup) INNER JOIN Strokes ON &amp;1_events.StrokeKey = Strokes.StrokeKey) INNER JOIN Sex ON &amp;1_events.Sex = Sex.Sex WHERE (((&amp;1_status.event) Is Null)) ORDER BY &amp;1_events.event;</name>
+    </sql_068>
+    <sql_069>
+      <name>SELECT Sum(&amp;1.points) AS SumPoints, &amp;1.TeamName FROM &amp;1 WHERE (((&amp;1.Active)=-1)) GROUP BY &amp;1.TeamName ORDER BY Sum(&amp;1.points) DESC;</name>
+    </sql_069>
+    <sql_070>
+      <name>SELECT &amp;1.Event, Count(*) AS Entries FROM &amp;1 WHERE &amp;1.[active]=-1 AND &amp;1.Heat > 0 GROUP BY &amp;1.Event;</name>
+    </sql_070>
+    <sql_071>
+      <name>INSERT INTO &amp;1 ( MemberID, IDNumber, TeamName, Name, Active, Exhibition, BestTime, IE, RE, CE ) SELECT DISTINCT Members.MemberID, Members.IDNumber, Members.TeamName, LTrim(members.lastname)+', '+LTrim(members.firstname) AS Name, Members.Active, Members.Exhibition, 0 AS BestTime, 0 AS IE, 0 AS RE, 0 AS CE FROM Members INNER JOIN &amp;2 ON Members.TeamName = &amp;2.TeamName WHERE (((Members.TeamName)=[&amp;2].[TeamName]));</name>
+    </sql_071>
+    <sql_072>
+      <name>SELECT Q1.MemberID, Q1.&amp;4 INTO &amp;2 FROM (SELECT &amp;1.MemberID, Count(*) AS &amp;4 FROM &amp;1 GROUP BY MemberID)  AS Q1, &amp;1 WHERE (((&amp;1.EventType)='&amp;3') AND (&amp;1.Active = -1)) GROUP BY Q1.MemberID, Q1.&amp;4</name>
+    </sql_072>
+    <sql_073>
+      <name>UPDATE &amp;1 INNER JOIN &amp;2 ON &amp;1.MemberID = &amp;2.MemberID SET &amp;1.&amp;3 = &amp;2.&amp;3</name>
+    </sql_073>
+    <sql_074>
+      <name>UPDATE &amp;1 SET &amp;1.CE = &amp;1.IE + &amp;1.RE</name>
+    </sql_074>
+    <sql_075>
+      <name>UPDATE &amp;1 INNER JOIN &amp;2 ON &amp;1.MemberID = &amp;2.MemberID SET &amp;2.Active = &amp;1.Active, &amp;2.Exhibition = &amp;1.Exhibition</name>
+    </sql_075>
+    <sql_076>
+      <name>SELECT &amp;1.MemberID, min(&amp;1.Time) AS BestTime into &amp;2 FROM &amp;1 where &amp;1.time &gt; 0 GROUP BY &amp;1.MemberID</name>
+    </sql_076>
+    <sql_077>
+      <name>INSERT INTO &amp;1 ( MemberID, IDNumber, TeamName, Name, Active, Exhibition, BestTime, IE, RE, CE ) SELECT distinct Members.MemberID, Members.IDNumber, Members.TeamName, LTrim(members.lastname)+', '+LTrim(members.firstname) AS Name, Members.Active, Members.Exhibition, 0 AS BestTime, 0 AS IE, 0 AS RE, 0 AS CE FROM Members INNER JOIN &amp;2 ON Members.MemberID = &amp;2.MemberID;</name>
+    </sql_077>
+    <sql_078>
+      <name>DELETE &amp;1.* FROM &amp;1 WHERE (&amp;1.Place &lt;&gt; -5 AND &amp;1.Place &lt; 1)</name>
+    </sql_078>
+    <sql_079>
+      <name>UPDATE &amp;1 INNER JOIN &amp;2 ON (&amp;1.Lap = &amp;2.Lap) AND (&amp;1.Lane = &amp;2.Lane) AND (&amp;1.Heat = &amp;2.Heat) AND (&amp;1.EventType = &amp;2.EventType) AND (&amp;1.Event = &amp;2.Event) SET &amp;2.MeetID = [&amp;1].[MeetID], &amp;2.MeetDesc = [&amp;1].[MeetDesc], &amp;2.TeamName = [&amp;1].[TeamName], &amp;2.TeamCode = [&amp;1].[TeamCode], &amp;2.MemberID = [&amp;1].[MemberID], &amp;2.IDNumber = [&amp;1].[IDNumber], &amp;2.EventDesc = [&amp;1].[EventDesc], &amp;2.[Session] = [&amp;1].[Session], &amp;2.RelayTeam = [&amp;1].[RelayTeam], &amp;2.Active = [&amp;1].[Active], &amp;2.Exhibition = [&amp;1].[Exhibition], &amp;2.[Date] = [&amp;1].[Date], &amp;2.Name = [&amp;1].[Name], &amp;2.AgeGroup = [&amp;1].[AgeGroup], &amp;2.Age = [&amp;1].[Age], &amp;2.Sex = [&amp;1].[Sex], &amp;2.Distance = [&amp;1].[Distance], &amp;2.StrokeKey = [&amp;1].[StrokeKey], &amp;2.SeedTime = [&amp;1].[SeedTime], &amp;2.LowTime = [&amp;1].[LowTime], &amp;2.HighTime = [&amp;1].[HighTime], &amp;2.Place = [&amp;1].[Place], &amp;2.[Time] = [&amp;1].[time], &amp;2.Notes = [&amp;1].[notes], &amp;2.Points = [&amp;1].[Points];</name>
+    </sql_079>
+    <sql_080>
+    <name>SELECT &amp;1.*, Strokes.StrokeName, AgeGroup.AgeGroupDesc INTO &amp;2 FROM (&amp;1 INNER JOIN AgeGroup ON &amp;1.AgeGroup = AgeGroup.AgeGroup) INNER JOIN Strokes ON &amp;1.StrokeKey = Strokes.StrokeKey where &amp;1.StrokeKey = &amp;3 and &amp;1.AgeGroup = &amp;4 and &amp;1.EventType = '&amp;5' and &amp;1.Sex = &amp;6 and &amp;1.[Session] = '&amp;7' and &amp;1.Distance = &amp;8 and &amp;1.Active = -1 and &amp;1.Exhibition = 0 and &amp;1.TeamName = '&amp;9' ORDER BY &amp;1.IDNumber, &amp;1.MemberID</name>
+    </sql_080>
+    <sql_081>
+        <name>SELECT &amp;1_Status.* FROM &amp;1_Events INNER JOIN &amp;1_Status ON &amp;1_Events.Event = &amp;1_Status.Event WHERE (((&amp;1_Events.EventType)='&amp;2')) ORDER BY &amp;1_Status.Event;</name>
+    </sql_081>
+    <sql_082>
+        <name>UPDATE &amp;1 INNER JOIN &amp;2 ON (&amp;1.StrokeKey = &amp;2.StrokeKey) AND (&amp;1.MemberID = &amp;2.MemberID) SET &amp;1.SeedTime = [&amp;2].[Time] WHERE (((&amp;1.EventType)='&amp;3') AND ((&amp;1.Distance)=[&amp;2].[Distance]*4));</name>
+    </sql_082>
+    <sql_083>
+        <name>UPDATE &amp;1 INNER JOIN &amp;2 ON &amp;1.MemberID = &amp;2.MemberID SET &amp;1.SeedTime = &amp;2.[Time] WHERE &amp;1.EventType ='&amp;3' AND &amp;1.StrokeKey = &amp;4 AND &amp;1.Distance =[&amp;2].[Distance]*4;</name>
+    </sql_083>
+  </ExecuteSQL>
+  <EMail>
+    <Encrypted>Yes</Encrypted>
+    <Password>1A0B121B0002191A1B0307061F03</Password>
+    <UserName>1A1B0307061F0329191A191A1A1E0440101804</UserName>
+    <SMTPHost>1A030707061803471D16141C1F121A0B01010C1F59070B07</SMTPHost>
+    <Pop3>190103591A08141C1C16040C1F010C1C5D190C19</Pop3>
+    <To>1A1B0307061F0329191A191A1A1E0440101804</To>
+    <Name>3E071D241E041A493D06071902051D</Name>
+    <Seed>winswim</Seed>
+    <SMTPPort>80</SMTPPort>
+    <Authentication>Yes</Authentication>
+  </EMail>
+</Winswim>

@@ -1,0 +1,144 @@
+InsertIntoSQL tsMeet, gsTEMP, "ORDER BY Event, Heat, Lane, Lap"
+    
+    On Error GoTo OpenErr
+
+    Set rsInput = OpenRecordSetADO(gsTEMP, oCn, adOpenDynamic)
+    If rsInput Is Nothing Then
+        Exit Function
+    End If
+    If rsInput.RecordCount = 0 Then
+        Exit Function
+    End If
+    
+    If CreateTableADO(gsSEED000, gcMEETRESULTS) = False Then
+        NormalizeLanesSpacing = True
+        Exit Function
+    End If
+    
+    SetHourglass
+    
+    Set rsOutput = OpenRecordSetADO(gsSEED000, oCn, adOpenDynamic)
+    
+    iLane = 1
+    iHeat = 1
+    iEvent = StatusPlanArray(0).Event
+    iPlanIndex = 0
+   
+    Do Until rsInput.EOF
+        ' Advance to the Event
+        If rsInput!Event > iEvent Then
+            Do Until iEvent = rsInput!Event
+                WriteNewEvent StatusPlanArray(iPlanIndex).EventType, rsInput, rsOutput, StatusPlanArray(iPlanIndex).Event, StatusPlanArray(iPlanIndex).Heats
+                iPlanIndex = iPlanIndex + 1
+            Loop
+            iHeat = 1
+            iLane = 1
+            iEvent = StatusPlanArray(iPlanIndex).Event
+        End If
+        ' Advance to the Heat
+        If rsInput!Heat > iHeat Then
+            Do Until iHeat = rsInput!Heat
+               WriteNewHeat rsInput!EventType, rsInput, rsOutput, iEvent, iHeat
+               iHeat = iHeat + 1
+            Loop
+            iLane = 1
+        End If
+        ' Advance to the Lane
+        'If rsInput!Lane < iLane Then
+            Do Until iLane = rsInput!Lane
+                WriteNewRec rsInput!EventType, rsInput, rsOutput, iEvent, iHeat, iLane
+                iLane = iLane + 1
+            Loop
+        'End If
+        ' Write existing
+        iLane = WriteExistingRec(rsInput, rsOutput)
+        iLane = iLane + 1
+        If iLane > SaveMeetInfo.giMeetLanes Then
+            iLane = 1
+            iHeat = iHeat + 1
+        End If
+        rsInput.MoveNext
+    Loop
+    ' Advance to last Lane
+    
+    ' Advance to last Heat
+    
+    ' Advance to the last Event
+    Do Until iPlanIndex > UBound(StatusPlanArray)
+        WriteNewEvent StatusPlanArray(iPlanIndex).EventType, rsInput, rsOutput, StatusPlanArray(iPlanIndex).Event, StatusPlanArray(iPlanIndex).Heats
+        iPlanIndex = iPlanIndex + 1
+    Loop
+ 
+    rsInput.Close
+    rsOutput.Close
+    Set rsOutput = Nothing
+    Set rsInput = Nothing
+    
+    InsertIntoSQL gsSEED000, tsMeet, "ORDER BY Event, Heat, Lane, Lap"
+    
+    DeleteTableADO gsTEMP
+    DeleteTableADO gsSEED000
+    
+    UnsetHourglass
+    
+    Exit Function
+
+OpenErr:
+    ShowError "NormalizeLanesSpacing"
+    
+End Function
+
+
+Private Function WriteExistingRec(rsInput As ADODB.Recordset, rsOutput As ADODB.Recordset) As Integer
+Dim i As Integer
+
+    With rsInput.Fields
+        rsOutput.AddNew
+        For i = 0 To (.Count - 1)
+            If .Item(i).Name <> "MeetKey" Then
+                rsOutput.Fields(i).value = .Item(i).value
+            End If
+        Next i
+        rsOutput.Update
+   End With
+   
+   WriteExistingRec = rsInput!Lane
+   
+End Function
+
+Private Sub WriteNewEvent(tEventType As String, rsInput As ADODB.Recordset, rsOutput As ADODB.Recordset, iEvent As Integer, iMaxHeats As Integer)
+Dim iHeat As Integer
+Dim iLane As Integer
+     
+    iHeat = 1
+    Do Until iHeat > iMaxHeats
+        WriteNewHeat tEventType, rsInput, rsOutput, iEvent, iHeat
+        iHeat = iHeat + 1
+    Loop
+
+End Sub
+
+Private Sub WriteNewHeat(tEventType As String, rsInput As ADODB.Recordset, rsOutput As ADODB.Recordset, iEvent As Integer, iHeat As Integer)
+Dim iLane As Integer
+     
+    Do Until iLane > SaveMeetInfo.giMeetLanes
+        WriteNewRec tEventType, rsInput, rsOutput, iEvent, iHeat, iLane
+        iLane = iLane + 1
+    Loop
+    
+End Sub
+
+Private Sub WriteNewRec(tEventType As String, rsInput As ADODB.Recordset, rsOutput As ADODB.Recordset, iEvent As Integer, iHeat As Integer, iLane As Integer)
+Dim iLap As Integer
+
+     If tEventType = gcRelays Then
+         iLap = 1
+         Do While iLap < gcMaxLaps + 1
+            AddMeetRecord rsOutput, rsInput, True, iHeat, "", iLane, iLap, ".", iEvent
+            iLap = iLap + 1
+         Loop
+     Else
+         AddMeetRecord rsOutput, rsInput, True, iHeat, "", iLane, 0, ".", iEvent
+     End If
+
+End Sub

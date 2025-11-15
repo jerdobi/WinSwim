@@ -1,0 +1,7 @@
+; Created by WinSwim 3.3.1 on Sunday, April 09, 2006
+"TBL=Sessions","DDL=Sessions","Session","Bracket","CTSKey","AddPoints"
+"F","Finals",0,-1
+"P","Preliminaries",2,-1
+"O","Consolidation",1,-1
+"L","Bonus",3,-1
+"C","Championship",4,-1

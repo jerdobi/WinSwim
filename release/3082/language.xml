@@ -1,0 +1,308 @@
+<Winswim>
+  <Defaults>
+    <Caption>WinSwim - Swim Team &amp; Meet Manager </Caption>
+  </Defaults>
+  <Reports>
+    <Lists>
+      <addlabe2>
+        <title>Avery 5160 Padres Discografica</title>
+        <process>0</process>
+      </addlabe2>
+      <addlabel>
+        <title>Avery 5160 Nadador Discografica</title>
+        <process>0</process>
+      </addlabel>
+      <besttime>
+        <title>Tiempos mejores atletas Informe</title>
+        <process>5</process>
+      </besttime>
+      <meetlist>
+        <title>Conoce Lista</title>
+        <process>0</process>
+      </meetlist>
+      <membyage>
+        <title>Lista de Miembros por edad</title>
+        <process>0</process>
+      </membyage>
+      <memlist>
+        <title>Lista de Miembros</title>
+        <process>0</process>
+      </memlist>
+      <teamlist>
+        <title>La lista del equipo</title>
+        <process>0</process>
+      </teamlist>
+      <Tshirt>
+        <title>Camiseta de Orden</title>
+        <process>0</process>
+      </Tshirt>
+      <DQCode>
+        <title>DQ Lista de Codigos</title>
+        <process>0</process>
+      </DQCode>
+    </Lists>
+    <Pre-Meet>
+      <meetstatus>
+        <title>Conoce Tiempo de Eventos</title>
+        <process>2</process>
+	<mergerelays>true</mergerelays>
+      </meetstatus>
+      <scoresheet>
+        <title>Hoja de Puntuacion Manual</title>
+        <process>2</process>
+	<mergerelays>true</mergerelays>
+      </scoresheet>
+      <laneassign>
+        <title>Temporizador de misiones carril</title>
+        <process>7</process>
+        <sql1>update laneslips set name = ':' where name = '.'</sql1>
+      </laneassign>
+      <finishjudge>
+        <title>Asignacion de juez de llegada</title>
+        <process>2</process>
+      </finishjudge>
+      <eventlist>
+        <title>Lista de eventos</title>
+        <process>1</process>
+      </eventlist>
+      <events>
+        <title>Programa de Eventos</title>
+        <process>1</process>
+      </events>
+      <heatshet1>
+        <title>Conoce Hoja de calor (por Grupos de Edad)</title>
+        <process>2</process>
+	<mergerelays>true</mergerelays>
+      </heatshet1>
+      <heatshet2>
+        <title>Conoce Hoja de calor (por el equipo, Event)</title>
+        <process>2</process>
+	<mergerelays>true</mergerelays>
+      </heatshet2>
+      <heatshet2a>
+        <title>Conoce Hoja de calor (por Evento ~ corto)</title>
+        <process>2</process>
+	<mergerelays>true</mergerelays>
+      </heatshet2a>
+      <heatshet2b>
+        <title>Conoce Hoja de calor (por evento, Calor y Lane)</title>
+        <process>2</process>
+	<mergerelays>true</mergerelays>
+      </heatshet2b>
+      <heatshet3>
+        <title>Conoce Hoja de calor (por ~ Evento por pagina)</title>
+        <process>2</process>
+	<mergerelays>true</mergerelays>
+      </heatshet3>
+      <heatshet4>
+        <title>Conoce Hoja de calor (por nombre, Event)</title>
+        <process>2</process>
+	<mergerelays>true</mergerelays>
+      </heatshet4>
+      <heatshet5>
+        <title>Conoce Hoja de calor (por evento)</title>
+        <process>2</process>
+	<mergerelays>true</mergerelays>
+      </heatshet5>
+    </Pre-Meet>
+    <Post-Meet>
+      <dqreport>
+        <title>DQ Informe</title>
+        <process>3</process>
+      </dqreport>
+      <rptcard>
+        <title>Meet Informe</title>
+        <process>3</process>
+      </rptcard>
+      <results>
+        <title>Resultados Conoce Informe</title>
+        <process>3</process>
+        <mergerelays>true</mergerelays>
+      </results>
+      <coaches>
+        <title>Los entrenadores Conoce Analisis</title>
+        <process>3</process>
+	<mergerelays>true</mergerelays>
+      </coaches>
+      <coaches2>
+        <title>Los entrenadores Conoce Analisis (por evento)</title>
+        <process>3</process>
+	<mergerelays>true</mergerelays>
+      </coaches2>
+      <heatshet>
+        <title>Jornada de Analisis (por evento, de calor, tiempo, Lane)</title>
+        <process>3</process>
+	<mergerelays>true</mergerelays>
+      </heatshet>
+      <points>
+        <title>Puntos Conoce Informe</title>
+        <process>3</process>
+      </points>
+      <highpoint>
+        <title>Conozca los puntos de alta Grafico</title>
+        <process>3</process>
+      </highpoint>
+      <scoresheet>
+        <title>Conoce Hoja de Puntuacion</title>
+        <process>3</process>
+      </scoresheet>
+      <scoresheet2>
+        <title>Conoce Hoja de Puntuacion II</title>
+        <process>3</process>
+      </scoresheet2>
+      <AgeGroupAward>
+        <title>Todos los Premios Grupo de Edad Equipo</title>
+        <process>4</process>
+      </AgeGroupAward>
+    </Post-Meet>
+    <Analysis>
+      <coaches>
+        <title>Los entrenadores Conoce Analisis ~ Todos</title>
+        <process>4</process>
+      </coaches>
+      <coaches2>
+        <title>Los entrenadores Conoce Analisis (por evento) ~ Todos</title>
+        <process>4</process>
+      </coaches2>
+      <coaches3>
+        <title>Todos los entrenadores se reune Analisis (por evento) ~ Todas las 2-up</title>
+        <process>4</process>
+      </coaches3>
+      <rptcard>
+        <title>Conoce Report Card</title>
+        <process>4</process>
+      </rptcard>
+      <division>
+        <title>1st-6th Lugar de acabado</title>
+        <process>4</process>
+      </division>
+      <highpoint>
+        <title>Puntos de alta Informe</title>
+        <process>4</process>
+      </highpoint>
+    </Analysis>
+  </Reports>
+  <Labels>
+    <DeckCards>
+      <RelaySlip>
+        <title>Relais baraja</title>
+        <process>2</process>
+      </RelaySlip>
+      <Ribbon5160blank>
+        <title>Avery 5160 Deck Discografica</title>
+        <process>2</process>
+      </Ribbon5160blank>
+      <Ribbon51603>
+        <title>Avery 5160 Deck Discografica</title>
+        <process>2</process>
+      </Ribbon51603>
+      <slip5388>
+        <title>Avery 5388 Deck Discografica</title>
+        <process>2</process>
+      </slip5388>
+      <slip5389>
+        <title>Avery 5389 Deck Discografica</title>
+        <process>2</process>
+      </slip5389>
+      <slip8x11>
+        <title>Letter Deck Discografica</title>
+        <process>2</process>
+      </slip8x11>
+    </DeckCards>
+    <Ribbons>
+      <Ribbon5160>
+        <title>Avery 5160 Cinta </title>
+        <process>2</process>
+      </Ribbon5160>
+      <Ribbon51602>
+        <title>Avery 5160 Blank Cinta</title>
+        <process>2</process>
+      </Ribbon51602>
+      <Ribbon5160blank>
+        <title>Avery 5160 Blank Cinta II</title>
+        <process>2</process>
+      </Ribbon5160blank>
+      <Ribbon5267>
+        <title>Avery 5267 Cinta</title>
+        <process>2</process>
+      </Ribbon5267>
+      <Ribbon5160simple>
+        <title>Simple Avery 5160 Cinta</title>
+        <process>2</process>
+      </Ribbon5160simple>
+      <improve5160>
+        <title>Avery 5160 Improvement Cinta</title>
+        <process>6</process>
+      </improve5160>
+      <BestTime5160>
+        <title>Sello Personal Best</title>
+        <process>5</process>
+      </BestTime5160>
+    </Ribbons>
+  </Labels>
+  <Wizard>
+    <Lang>
+      <title>Este asistente ofrece el marco general para crear una reunion.</title>
+      <Frame1>
+        <command>&amp;Crear</command>
+        <text>Este es el primer paso para crear el nombre del equipo. El nombre del equipo se utiliza en muchos lugares, por lo que debe asegurarse de crear un nombre que pueda mantener. Pulse el boton Crear a continuacion para crear un equipo.</text>
+        <title>Create a Team</title>
+      </Frame1>
+      <Frame2>
+        <command>&amp;Edit</command>
+        <text>Crear una entrada para cada reunirse reunirse durante la temporada. Asegurese de seleccionar la linea y de cualquiera de las yardas o metros y establecer el numero de carriles de la piscina. Estos cambios son necesarios mas adelante para la siembra y la conversion de tiempo, si es necesario.</text>
+        <title>Create a Meet</title>
+      </Frame2>
+      <Frame3>
+        <command>&amp;Edit</command>
+        <text>Ahora, agregue todos los nadadores del equipo a la lista despues de haber creado el nombre del equipo. Asegurese de tener al menos los nadadores nombre, sexo, edad y Grupos de Edad especificada. /n/nedad nEl se basa en la edad de los nadadores en una fecha particular, visto en la barra de estado. Usted puede cambiar esta fecha con el "Editar | opciones -&gt; conversion" del calendario.</text>
+        <title>Add Team Members</title>
+      </Frame3>
+      <Frame4>
+        <command>&amp;Select</command>
+        <text>Seleccione la reunion que usted va a estar trabajando por cumplir con la descripcion. El nombre del equipo y debe cumplir con su presentacion en la barra de estado abajo a la izquierda en la parte inferior de la pantalla WinSwim.</text>
+        <title>Select a Meet</title>
+      </Frame4>
+      <Frame5>
+        <command>&amp;Crear</command>
+        <text>La lista de los eventos deben estar presentes antes de crear el cumplir con las entradas. Puede crear cada una de estas entradas de forma manual o eventos de importacion de una reunion previa o de los archivos de variedades de alto rendimiento Hy-Tek.</text>
+        <title>Create Events</title>
+      </Frame5>
+      <Frame6>
+        <command>&amp;Crear</command>
+        <text>Creacion de entradas de cumplir basicamente combina la lista de miembros cualificados con todos los eventos del nadador es elegible para competir.</text>
+        <title>Create Meet Entries</title>
+      </Frame6>
+      <Frame7>
+        <command>&amp;Exportacion</command>
+        <text>Anfitrion Equipo: /nExport la reunion eventos a un archivo. Variedades de alto rendimiento de archivo de la 'Herramientas &gt; Exportar datos ... &gt; Eventos menus. Enviar este archivo a la team. invitado /n/n Guest Equipo:/nEl equipo invitado crearia una frente a los nuevos. A continuacion, utilice 'Editar &gt; menu Eventos' y el boton Importar para importar los de acogida. VAR archivo. Entonces el equipo de evaluacion crearia la reunion las entradas de los menus Conoce &gt; Crear entradas y exportar el cumplir con las entradas de 'Herramientas &gt; Exportar datos ... &gt; Cumple y correo electronico a la acogida team. /n/nHost Equipo: /nReceive se reunen las entradas de los equipos de evaluacion y la importacion SD3. Desde "Herramientas&gt; Importar datos ...' combinacion con opcion marcada en la reunion activo.</text>
+        <title>Dual Meet (optional)</title>
+      </Frame7>
+      <Frame8>
+        <command>&amp;Seed</command>
+        <text>Opcionalmente: Esto utiliza el tiempo de siembra para hacer el calor y la asignacion de carriles para las tarjetas de la cubierta. Si se salta este paso por el carril de calor y de las asignaciones estara en blanco.</text>
+        <title>Seed Heats (optional)</title>
+      </Frame8>
+      <Frame9>
+        <command>&amp;Imprimir</command>
+        <text>Despues de la siembra puede imprimir tarjetas de cubierta, en un numero de diferentes formatos y si tiene un formato especial, que es diferente, es facil crear nuevos utilizando Crystal Reports. /n/nPor favor, pongase en contacto con support@winswim.com y podemos hacer nuevas tarjetas de la cubierta para que usted facilmente sin ningun costo adicional.</text>
+        <title>Print Deck Cards</title>
+      </Frame9>
+      <Frame10>
+        <command>&amp;Entrar</command>
+        <text>Ahora esta listo para entrar en los horarios de los eventos nadadores. Este cuadro de dialogo le permite introducir varias veces separados por comas y la aplicacion tendra un promedio de los tiempos juntos. /n/nIT tambien calcular los puntos para el equipo de base en la asignacion punto por el lugar y los accidentes cerebrovasculares. Usted puede introducir todos los tiempos para todos los eventos y de dialogo de esta manera se puede determinar el lugar por el tiempo.</text>
+        <title>Enter Results</title>
+      </Frame10>
+      <Frame11>
+        <command>&amp;Imprimir</command>
+        <text>Imprimir todas las etiquetas de la Cinta o entrar en cumplir con los resultados puedes etiquetar alimenta e imprimir en las etiquetas de un derrame cerebral en particular. Estos pueden ser en un numero de diferentes formatos y si tiene un formato especial, que es diferente, es facil crear nuevos utilizando Crystal Reports 8.5. /n/nPor favor, pongase en contacto con support@winswim.com y podemos hacer nuevas etiquetas para usted facilmente sin ningun costo adicional.</text>
+        <title>Print Cinta Labels</title>
+      </Frame11>
+      <Frame12>
+        <command>&amp;Actualizacion</command>
+        <text>Despues de todo los tiempos se introducen y la Cinta etiquetas impresas. Usted actualizara los mejores tiempos poniendo veces menor en la epoca de siembra. Si un nadador ha conseguido un tiempo mas rapido, esto actualizara el mejor momento para que estos tiempos mas recientes se utilizan para determinar el rango apropiado del nadador y el tiempo se ha impreso en la cubierta de tarjetas se reunira el proximo para la siembra.</text>
+        <title>Update Top Times</title>
+      </Frame12>
+    </Lang>
+  </Wizard>
+</Winswim>

@@ -1,0 +1,11 @@
+; Created by WinSwim 3.0.9 on Tuesday, July 22, 2003
+"TBL=Organization","DDL=Organization","Type","OrgDesc"
+1,"USA Swimming"
+2,"Masters"
+3,"NCAA"
+4,"NCAA Div I"
+5,"NCAA Div II"
+6,"NCAA Div III"
+7,"YMCA"
+8,"FINA"
+9,"High School"

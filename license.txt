@@ -1,0 +1,35 @@
+Terms of Use
+
+1. Acceptance of Terms. 
+
+a. By (i) using this software (each, a 'WinSwim Meet Software') or other online service of Gary Wood Software, LLC , 'GWS' you agree that you have read, understand and agree to these General Terms. 
+
+b. GWS makes certain Services and Materials available only if you have paid a fee or have provided GWS certain Registration Information or purchased a software license. Some Services may also be subject to a subscription or other agreement, posted guidelines, rules, or terms of service ('Additional Terms'). If there is any conflict between the General Terms and the Additional Terms, the Additional Terms take precedence in relation to that Service. The General Terms and any applicable Additional Terms and all other documents incorporated by reference in these General Terms are referred to herein as the 'Terms'.
+
+c. GWS may change the Terms from time to time at its sole discretion, including by imposing a charge for access to or use of a Service. If such changes are made, GWS will make a new copy of the General Terms available at www.winswim.com, with any new Additional Terms made available to you from within or through the affected Service. GWS may require you to provide consent to the updated Terms in a specified manner before further use of the Services is permitted. Otherwise, your continued use of any affected Service constitutes your acceptance of the changes. Your use of the Services is subject to the most current version of the Terms posted on or through the affected Service at the time of such use. 
+
+2. Use of Services and Materials. 
+
+a. You agree to adhere to all limitations on dissemination, use and reproduction of any Materials that you download or access from the Services.
+
+b. You agree not to access or attempt to access the Software or Services by any means other than the interface provided by GWS or circumvent any access or use restrictions put into place to prevent certain uses of the Services. 
+
+3. Ownership. 
+
+a. The Services and GWS Materials, and their selection and arrangement, are protected by copyright, trademark, trade dress, patent, trade secret, unfair competition, and other intellectual and proprietary rights (the 'Intellectual Property Rights').  Except as expressly provided in the Terms, GWS and its suppliers do not grant any express or implied rights to use the Services and Materials.
+
+b. The trademarks, logos and service marks displayed on the Services (the 'Marks') are the property of GWS or third parties. You are not permitted to use the Marks without the prior consent of GWS or the third party that may own the Marks. GWS and the WinSwim logo are trademarks of GWS. 
+
+4. Use of Software. 
+
+a. This software and accompanying materials are distributed "as is" without warranty, express, implied or statutory, including but not limited to any implied warranties of merchantability and fitness for a particular purpose.
+
+b. The licensee is entitled to use this software on multiple computers as long as it is used for the purposes of managing a single swim team.  Use of the software for supporting multiple teams within a league or association requires a license for each team within the league or association.  Failure to adhere to using the license for a single team is grounds to have your license revoked.
+
+c. In no event shall anyone involved with the creation and production of this product be liable for indirect, special, or consequential damages, arising out of any use thereof or breach of any warranty. Once licensed, any unauthorized distribution of the license serial number will immediately invalidate your license and no product support will be given.
+
+d. Illegally distributing a serial or key code number will also bring about criminal charges to the full extent of the law.  Distribution of licenses is at the sole discretion of copyright holders and may be revoked at any time for breach of licensing terms or agreement.
+
+e. The Software may automatically monitor usage, download and install updates from GWS from time to time. These updates are designed to improve, enhance and further develop the Services and may take the form of bug fixes, enhanced functions, new Software modules and completely new versions. You agree to receive such updates and permit GWS to deliver these to you as part of your use of the Services.
+
+f. The purchased license is for a single version, such as, 4.2.x where x can be any number.  When the software version increases to the next version, such as, 4.3.0 or 5.0.0 you may be required to renew your license agreement for an additional license fee.

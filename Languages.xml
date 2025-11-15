@@ -1,0 +1,6 @@
+<Languages>
+	<Language Name="English" Assembly="Winswim1033.dll" Folder="1033" />
+	<Language Name="Italian" Assembly="Winswim1040.dll" Folder="1040" />
+	<Language Name="Spanish - Spain" Assembly="Winswim3082.dll" Folder="3082" />
+	<Language Name="Portuguese - Brazil" Assembly="Winswim1046.dll" Folder="1046" />
+</Languages>

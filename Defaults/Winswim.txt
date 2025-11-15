@@ -1,0 +1,3 @@
+; Created by WinSwim 3.3.0 on Monday, December 19, 2005
+"TBL=Winswim","DDL=Winswim","Version","UserName","TeamName","LCID"
+"3.3.0","Gary Wood","Lakewood",0

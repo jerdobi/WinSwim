@@ -1,0 +1,125 @@
+Private Function NormalizeLanesSpacing(tsMeet As String, iLanes As Integer) As Boolean
+Dim rsInput As ADODB.Recordset
+Dim rsOutput As ADODB.Recordset
+Dim tHeat As Integer
+Dim tLane As Integer
+Dim tEvent As Integer
+Dim tLap As Integer
+Dim sLap As Integer
+Dim i As Integer
+Dim iCnt As Integer
+Dim tEventType As String
+Dim tRelayTeam As String
+
+
+    MsgBar "Normalize the Lane Spacing", True
+    
+    InsertIntoSQL tsMeet, gsTEMP, "ORDER BY Event, Heat, Lane, Lap"
+    
+    On Error GoTo OpenErr
+
+    Set rsInput = OpenRecordSetADO(gsTEMP, oCn, adOpenDynamic)
+    If rsInput Is Nothing Then
+        Exit Function
+    End If
+    If rsInput.RecordCount = 0 Then
+        Exit Function
+    End If
+    
+    If CreateTableADO(gsSEED000, gcMEETRESULTS) = False Then
+        NormalizeLanesSpacing = True
+        Exit Function
+    End If
+    
+    SetHourglass
+    
+    Set rsOutput = OpenRecordSetADO(gsSEED000, oCn, adOpenDynamic)
+    
+    tEvent = rsInput!Event
+    tHeat = rsInput!Heat
+    tLane = 1
+    tLap = 1
+    tEventType = rsInput!EventType
+    tRelayTeam = rsInput!RelayTeam
+    Do Until rsInput.EOF
+        If rsInput!Heat > 0 Then
+            'Debug.Print " E=" & rsInput!Event & " H=" & rsInput!Heat & " L=" & rsInput!Lane & " Leg=" & rsInput!Lap & " " & rsInput!Name
+            If tEvent <> rsInput!Event Or tHeat <> rsInput!Heat Then
+                Do
+                    If tLane > SaveMeetInfo.giMeetLanes Then
+                        Exit Do
+                    End If
+                    If tEventType = gcRelays Then
+                        Do While tLap < gcMaxLaps + 1
+                            AddMeetRecord rsOutput, rsInput, True, tHeat, "", tLane, tLap, ".", tEvent
+                            tLap = tLap + 1
+                        Loop
+                        tLap = 1
+                    Else
+                        AddMeetRecord rsOutput, rsInput, True, tHeat, "", tLane, rsInput!Lap, ".", tEvent
+                    End If
+                    tLane = tLane + 1
+                Loop While tLane < SaveMeetInfo.giMeetLanes
+                tHeat = rsInput!Heat
+                tEvent = rsInput!Event
+                tEventType = rsInput!EventType
+                tRelayTeam = rsInput!RelayTeam
+                tLane = 1
+                tLap = 1
+            End If
+            Do While tLane < rsInput!Lane
+                If tEventType = gcRelays Then
+                    Do While tLap < gcMaxLaps + 1
+                        AddMeetRecord rsOutput, rsInput, True, tHeat, "", tLane, tLap, ".", tEvent
+                        tLap = tLap + 1
+                    Loop
+                    tLap = 1
+                Else
+                    AddMeetRecord rsOutput, rsInput, True, tHeat, "", tLane, rsInput!Lap, ".", tEvent
+                End If
+                tLane = tLane + 1
+            Loop
+            If tEventType = gcRelays Then
+                Do While tLap < rsInput!Lap
+                    AddMeetRecord rsOutput, rsInput, True, tHeat, "", tLane, tLap, ".", tEvent
+                    tLap = tLap + 1
+                Loop
+            End If
+            ' Move fields
+            With rsInput.Fields
+                rsOutput.AddNew
+                For i = 0 To (.Count - 1)
+                    If .Item(i).Name <> "MeetKey" Then
+                        rsOutput.Fields(i).value = .Item(i).value
+                    End If
+                Next i
+                rsOutput.Update
+            End With
+        End If
+        rsInput.MoveNext
+        If tEventType = gcRelays Then
+            tLap = tLap + 1
+        Else
+            tLane = tLane + 1
+        End If
+        iCnt = iCnt + 1
+    Loop
+    
+    rsInput.Close
+    Set rsInput = Nothing
+    rsOutput.Close
+    Set rsOutput = Nothing
+    
+    InsertIntoSQL gsSEED000, tsMeet, "ORDER BY Event, Heat, Lane, Lap"
+    
+    DeleteTableADO gsTEMP
+    DeleteTableADO gsSEED000
+    
+    UnsetHourglass
+    
+    Exit Function
+
+OpenErr:
+    ShowError "NormalizeLanesSpacing"
+    
+End Function

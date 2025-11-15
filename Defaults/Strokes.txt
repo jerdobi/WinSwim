@@ -1,0 +1,9 @@
+; Created by WinSwim 5.0.0 on Saturday, May 19, 2012
+"TBL=Strokes","DDL=Strokes","StrokeKey","StrokeName","MedleyOrder"
+1,"Freestyle",4
+2,"Backstroke",2
+3,"Breaststroke",3
+4,"Butterfly",1
+5,"Individual Medley",-1
+6,"Freestyle Relay",0
+7,"Medley Relay",-1

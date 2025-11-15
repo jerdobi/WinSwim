@@ -1,0 +1,307 @@
+<Winswim>
+  <Defaults>
+    <Caption>WinSwim - Swim Team &amp; Meet Manager </Caption>
+  </Defaults>
+  <Reports>
+    <Lists>
+      <addlabe2>
+        <title>Avery 5160 Parent Label</title>
+        <process>0</process>
+      </addlabe2>
+      <addlabel>
+        <title>Avery 5160 Swimmer Label</title>
+        <process>0</process>
+      </addlabel>
+      <besttime>
+        <title>Athletes Top Times Report</title>
+        <process>5</process>
+      </besttime>
+      <meetlist>
+        <title>Meet Roster</title>
+        <process>0</process>
+      </meetlist>
+      <membyage>
+        <title>Membership Roster by Age</title>
+        <process>0</process>
+      </membyage>
+      <memlist>
+        <title>Membership Roster</title>
+        <process>0</process>
+      </memlist>
+      <teamlist>
+        <title>Team Roster</title>
+        <process>0</process>
+      </teamlist>
+      <Tshirt>
+        <title>T-Shirt Order</title>
+        <process>0</process>
+      </Tshirt>
+      <DQCode>
+        <title>DQ Codes List</title>
+        <process>0</process>
+      </DQCode>
+    </Lists>
+    <Pre-Meet>
+      <meetstatus>
+        <title>Meet Time of Events</title>
+        <process>2</process>
+        <mergerelays>true</mergerelays>
+      </meetstatus>
+      <scoresheet>
+        <title>Manual Score Sheet</title>
+        <process>2</process>
+        <mergerelays>true</mergerelays>
+      </scoresheet>
+      <laneassign>
+        <title>Timer Lane Assignments</title>
+        <process>7</process>
+        <sql1>update laneslips set name = ':' where name = '.'</sql1>
+      </laneassign>
+      <finishjudge>
+        <title>Finish Judge Assignment</title>
+        <process>2</process>
+      </finishjudge>
+      <eventlist>
+        <title>Events List</title>
+        <process>1</process>
+      </eventlist>
+      <events>
+        <title>Program of Events</title>
+        <process>1</process>
+      </events>
+      <heatshet1>
+        <title>Meet Heat Sheet (by Agegroup)</title>
+        <process>2</process>
+        <mergerelays>true</mergerelays>
+      </heatshet1>
+      <heatshet2>
+        <title>Meet Heat Sheet (by Team, Event)</title>
+        <process>2</process>
+        <mergerelays>true</mergerelays>
+      </heatshet2>
+      <heatshet2a>
+        <title>Meet Heat Sheet (by Event ~ Short)</title>
+        <process>2</process>
+        <mergerelays>true</mergerelays>
+      </heatshet2a>
+      <heatshet2b>
+        <title>Meet Heat Sheet (by Event, Heat &amp; Lane)</title>
+        <process>2</process>
+        <mergerelays>true</mergerelays>
+      </heatshet2b>
+      <heatshet3>
+        <title>Meet Heat Sheet (by Event ~ per Page)</title>
+        <process>2</process>
+        <mergerelays>true</mergerelays>
+      </heatshet3>
+      <heatshet4>
+        <title>Meet Heat Sheet (by Name, Event)</title>
+        <process>2</process>
+      </heatshet4>
+      <heatshet5>
+        <title>Meet Heat Sheet (by Event)</title>
+        <process>2</process>
+        <mergerelays>true</mergerelays>
+      </heatshet5>
+    </Pre-Meet>
+    <Post-Meet>
+      <dqreport>
+        <title>DQ Report</title>
+        <process>3</process>
+      </dqreport>
+      <rptcard>
+        <title>Meet Report Card</title>
+        <process>3</process>
+      </rptcard>
+      <results>
+        <title>Meet Results Report</title>
+        <process>3</process>
+        <mergerelays>true</mergerelays>
+      </results>
+      <coaches>
+        <title>Coaches Meet Analysis</title>
+        <process>3</process>
+        <mergerelays>true</mergerelays>
+      </coaches>
+      <coaches2>
+        <title>Coaches Meet Analysis (by Event)</title>
+        <process>3</process>
+        <mergerelays>true</mergerelays>
+      </coaches2>
+      <heatshet>
+        <title>Meet Analysis (by Event, Heat, Time, Lane)</title>
+        <process>3</process>
+        <mergerelays>true</mergerelays>
+      </heatshet>
+      <points>
+        <title>Meet Points Report</title>
+        <process>3</process>
+      </points>
+      <highpoint>
+        <title>Meet High Points Graph</title>
+        <process>3</process>
+      </highpoint>
+      <scoresheet>
+        <title>Meet Score Sheet</title>
+        <process>3</process>
+      </scoresheet>
+      <scoresheet2>
+        <title>Meet Score Sheet II</title>
+        <process>3</process>
+      </scoresheet2>
+      <AgeGroupAward>
+        <title>All Team Age Group Awards</title>
+        <process>4</process>
+      </AgeGroupAward>
+    </Post-Meet>
+    <Analysis>
+      <coaches>
+        <title>Coaches Meet Analysis ~ All</title>
+        <process>4</process>
+      </coaches>
+      <coaches2>
+        <title>Coaches Meet Analysis (by Event) ~ All</title>
+        <process>4</process>
+      </coaches2>
+      <coaches3>
+        <title>Coaches All Meets Analysis (by Event) ~ All ~ 2-up</title>
+        <process>4</process>
+      </coaches3>
+      <rptcard>
+        <title>Meet Report Card</title>
+        <process>4</process>
+      </rptcard>
+      <division>
+        <title>1st-6th Place Finishers</title>
+        <process>4</process>
+      </division>
+      <highpoint>
+        <title>High Points Report</title>
+        <process>4</process>
+      </highpoint>
+    </Analysis>
+  </Reports>
+  <Labels>
+    <DeckCards>
+      <RelaySlip>
+        <title>Relay Deck Card</title>
+        <process>2</process>
+      </RelaySlip>
+      <ribbon5160blank>
+        <title>Avery 5160 Deck Label</title>
+        <process>2</process>
+      </ribbon5160blank>
+      <ribbon51603>
+        <title>Avery 5160 Deck Card</title>
+        <process>2</process>
+      </ribbon51603>
+      <slip5388>
+        <title>Avery 5388 Deck Card</title>
+        <process>2</process>
+      </slip5388>
+      <slip5389>
+        <title>Avery 5389 Deck Card</title>
+        <process>2</process>
+      </slip5389>
+      <slip8x11>
+        <title>Letter Deck Card</title>
+        <process>2</process>
+      </slip8x11>
+    </DeckCards>
+    <Ribbons>
+      <ribbon5160>
+        <title>Avery 5160 Ribbon </title>
+        <process>2</process>
+      </ribbon5160>
+      <ribbon51602>
+        <title>Avery 5160 Blank Ribbon</title>
+        <process>2</process>
+      </ribbon51602>
+      <ribbon5160blank>
+        <title>Avery 5160 Blank Ribbon II</title>
+        <process>2</process>
+      </ribbon5160blank>
+      <ribbon5267>
+        <title>Avery 5267 Ribbon</title>
+        <process>2</process>
+      </ribbon5267>
+      <ribbon5160simple>
+        <title>Simple Avery 5160 Ribbon</title>
+        <process>2</process>
+      </ribbon5160simple>
+      <improve5160>
+        <title>Avery 5160 Improvement Ribbon</title>
+        <process>6</process>
+      </improve5160>
+      <BestTime5160>
+        <title>Personal Best Label</title>
+        <process>5</process>
+      </BestTime5160>
+    </Ribbons>
+  </Labels>
+  <Wizard>
+    <Lang>
+      <title>This wizard provides the general outline to create a meet.</title>
+      <Frame1>
+        <command>&amp;Create</command>
+        <text>This is the first step to create your team name. The team name is used in many places, so you should be sure to create a name that you can keep.  Press the Create button below to create a team.</text>
+        <title>Create a Team</title>
+      </Frame1>
+      <Frame2>
+        <command>&amp;Edit</command>
+        <text>Create a meet entry for each meet during the season.  Make sure and select the course of either yards or meters and set the number of pool lanes.  These are needed later for seeding and time conversion, if needed.</text>
+        <title>Create a Meet</title>
+      </Frame2>
+      <Frame3>
+        <command>&amp;Edit</command>
+        <text>Now, add all the team swimmers to the roster after you have created the team name.  Make sure you have at least the swimmers name, sex, age and agegroup specified. /n/nThe age is based on the swimmers age at a particular date seen in the status bar.  You can change this date using the "Edit | Options -&gt; Conversion" calendar.</text>
+        <title>Add Team Members</title>
+      </Frame3>
+      <Frame4>
+        <command>&amp;Select</command>
+        <text>Select the meet that you are going to be working on by meet description.  The name of the team and meet should be shown at the bottom left status bar at the bottom of the WinSwim screen.</text>
+        <title>Select a Meet</title>
+      </Frame4>
+      <Frame5>
+        <command>&amp;Create</command>
+        <text>The list of events must be present before you create the meet entries.  You can either create each of these entries manually or import events from a prior meet or from Hy-tek HYV files.</text>
+        <title>Create Events</title>
+      </Frame5>
+      <Frame6>
+        <command>&amp;Create</command>
+        <text>Creating meet entries basically combines the membership roster with all qualified events the swimmer is eligible to compete.</text>
+        <title>Create Meet Entries</title>
+      </Frame6>
+      <Frame7>
+        <command>&amp;Export</command>
+        <text>Host Team: /nExport the meet events to a .HYV file from the 'Tools &gt; Export data... &gt; Events' menus.  Email this file to the guest team./n/nGuest Team:/nThe guest team would create a new meet. Then use 'Edit &gt; Events' menu and the Import button to import the host .HYV file.  Then the guest team would create the meet entries from 'Meet &gt; Create entries' menus and export the meet entries from 'Tools &gt; Export data... &gt; Meets' and email to the host team./n/nHost Team:/nReceive the meet entries from the guest teams and import the .SD3 from 'Tools &gt; Import data...' with merge option checked into the active meet</text>
+        <title>Dual Meet (optional)</title>
+      </Frame7>
+      <Frame8>
+        <command>&amp;Seed</command>
+        <text>Optionally : This will use the seed time to do the heat and lane assignments for the deck cards.  If you skip this step the lane and heat assignments will be blank.</text>
+        <title>Seed Heats (optional)</title>
+      </Frame8>
+      <Frame9>
+        <command>&amp;Print</command>
+        <text>After seeding you can print deck cards in a number of different formats and if you have a particular format that is different, it is easy to create new ones using Crystal Reports. /n/nPlease contact support@winswim.com and we can make new deck cards for you easily at no additional charge.</text>
+        <title>Print Deck Cards</title>
+      </Frame9>
+      <Frame10>
+        <command>&amp;Enter</command>
+        <text>You are now ready to enter the times for swimmers events.  This dialog allows you to enter multiple times separated by commas and the application will average the times together. /n/nIt will also calculate the points for the team based on a point assignment by place and  stroke.  You can enter all the times for all the events and this dialog can automatically determine the place by time.</text>
+        <title>Enter Results</title>
+      </Frame10>
+      <Frame11>
+        <command>&amp;Print</command>
+        <text>Print either all the ribbon labels or from the enter meet results you can tag stokes and print on the labels for a particular stroke.  These can be in a number of different formats and if you have a particular format that is different, it is easy to create new ones using Crystal Reports 8.5.  /n/nPlease contact support@winswim.com and we can make new labels for you easily at no additional charge.</text>
+        <title>Print Ribbon Labels</title>
+      </Frame11>
+      <Frame12>
+        <command>&amp;Update</command>
+        <text>After all the times are entered and the ribbon labels printed.  You will update the top times putting lower times in the seed time.  If a swimmer has achieved a faster time, this will update the best times so that these newer times are used for determining the appropriate rank of the swimmer and the time is printed in the next meets deck cards for seeding.</text>
+        <title>Update Top Times</title>
+      </Frame12>
+    </Lang>
+  </Wizard>
+</Winswim>
